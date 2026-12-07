@@ -1,0 +1,191 @@
+@import "../dialog.css";
+
+dialog {
+  .type-name {
+    margin-bottom: 2px;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .caption {text-align: center; font-size: .75rem}
+  .profile-note {margin: 14px 0 0; font-size: .75rem}
+
+  /* One pill per typology system; the selected one is filled. */
+  #tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+    .profile-tab {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: var(--pill);
+      color: var(--txt);
+      font: inherit;
+      font-size: .8rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .profile-tab[aria-selected="true"] {
+      border-color: var(--txt);
+      background: var(--txt);
+      color: var(--bg);
+    }
+  }
+
+  #panel {padding-top: 16px}
+
+  /* Socionics: the base and creative functions as two linked circles. */
+  .pair {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 10px auto 4px;
+    text {text-anchor: middle}
+    circle {stroke: var(--txt); stroke-width: 2}
+    #label {fill: var(--muted); font: 11px var(--font)}
+    #base {fill: var(--txt)}
+    #creative {fill: var(--panel)}
+    path { /* Arrow */
+      fill: none;
+      stroke: var(--txt);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pair-code {fill: var(--txt); font: 700 26px var(--font)}
+    .pair-code-base {fill: var(--bg)}
+  }
+}
+
+/* Rows used by the trait lists and the fact lists. */
+.traits {
+  margin: 14px 0 0;
+  dd {margin: 0}
+}
+
+.trait {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: .85rem;
+}
+
+.trait-note {
+  grid-column: 1 / -1;
+  font-size: .78rem;
+}
+
+/* Big Five: the radar chart. */
+.radar {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  text {
+    fill: var(--muted);
+    font: 11px var(--font);
+  }
+  .radar-ring,
+  .radar-axis {
+    fill: none;
+    stroke: var(--line);
+    stroke-dasharray: 4 4;
+  }
+
+  .radar-shape {
+    fill: var(--highlight);
+    fill-opacity: .26;
+    stroke: var(--txt);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .radar-dot {fill: var(--txt)}
+}
+
+
+
+/* Cognitive functions: one bar per function. */
+.stack-row {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: .85rem;
+  small {display: block; font-size: .78rem}
+}
+
+.stack-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bar {
+  height: 10px;
+  margin: 6px 0 4px;
+  border-radius: 99px;
+  background: var(--panel);
+  i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--txt);
+  }
+}
+
+/* Enneagram: the figure with the core type, wing and tritype marked. */
+.enneagram {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 6px auto 0;
+}
+
+.enn-circle {
+  fill: none;
+  stroke: var(--line);
+  stroke-dasharray: 4 4;
+}
+
+.enn-line {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.enn-node {
+  circle {
+    fill: var(--bg);
+    stroke: var(--muted);
+    stroke-width: 1.5;
+  }
+  text {
+    fill: var(--muted);
+    font: 700 12px var(--font);
+    text-anchor: middle;
+  }
+}
+
+.enn-tritype {
+  circle {stroke: var(--txt); stroke-width: 2}
+  text {fill: var(--txt)}
+}
+
+.enn-wing {
+  circle {
+    fill: var(--panel-strong);
+    stroke: var(--txt);
+    stroke-width: 2;
+  }
+  text {fill: var(--txt)}
+}
+
+.enn-core {
+  circle {fill: var(--txt); stroke: var(--txt)}
+  text {fill: var(--bg)}
+}

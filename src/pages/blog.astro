@@ -1,0 +1,53 @@
+---
+import {registerScript} from '../scripts/registerScript'
+import graphScript from '../scripts/graph.js?raw'
+
+import '../styles/blog.css'
+
+import Layout from '../layouts/Layout.astro'
+
+const script = await registerScript({
+  page:'blog',
+  extraScripts: [graphScript]
+})
+---
+<Layout description="TheRiceCold's blog" page="blog">
+  <div>
+    <h1>Blog</h1>
+    <button class="graph-open">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+	<circle cx="6" cy="12" r="2.5"/>
+	<circle cx="18" cy="6" r="2.5"/>
+	<circle cx="18" cy="18" r="2.5"/>
+	<path d="M8.2 11l7.6-4M8.2 13l7.6 4"/>
+      </svg>
+      View graph
+    </button>
+  </div>
+
+  <a id="row">
+    <b>Small tools, sharp edges</b>
+    <small>2026-05-21 #dev</small>
+  </a>
+
+  <a id="row">
+    <b>Notes that link to each other</b>
+    <small>2026-04-09 #writing</small>
+  </a>
+
+  <a id="row">
+    <b>How the graph view works</b>
+    <small>2026-03-15 #dev #web</small>
+  </a>
+
+  <a id="row">
+    <b>Designing for low memory</b>
+    <small>2026-02-03 #perf #web</small>
+  </a>
+
+  <a id="row">
+    <b>Hello, world</b>
+    <small>2026-01-12 #meta</small>
+  </a>
+  <script is:inline set:html={script.code}/>
+</Layout>

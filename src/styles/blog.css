@@ -1,171 +1,128 @@
-header {
-  div {align-items:center;gap:12px}
+@import "dialog.css";
+@import "row.css";
 
-  #themeBtn{display:none}
-  #menuBtn{display:block !important;margin-left:16px}
+:root {
+  --line-faint: #26233b;
+  &[data-theme="light"] {--line-faint: #9a92dc}
 }
 
-/* Main Content */
-main {
-  grid-template-columns:auto 1fr auto;
-  grid-template-areas:"side content nav";
-  hr{border:none;border-top:var(--dashed)}
+#blog {
+  > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: .5em;
+    h1 {margin:0}
+  }
 
-  #nav {
-    padding:0 0 4px 0;
-    h3 {
-      width:100%;
-      padding:12px;
-      text-align:center;
-      border-bottom:var(--dashed);
+  .outline {
+    max-width: 420px; margin: 30px 0;
+    /* The tab of the "folder" is the <summary>; the body is the <div>. */
+    summary {
+      display: block;
+      width: max-content;
+      min-width: 128px;
+      padding: 0 18px 0 16px;
+      background: var(--panel-strong);
+      border-radius: 12px 12px 0 0;
+      font: 400 1.05rem/34px var(--font);
+      list-style: none;
+      cursor: pointer;
+      &::-webkit-details-marker {display: none}
+
+      &::after {content: "▾"; margin-left: 10px; font-size: .8em}
     }
-    ul{gap: 6px;margin-bottom:8px}
-    hr{margin: 4px 0}
-    a{color:var(--subtle)}
-    li{margin-right: 8px}
-    #lvl-1 {
-      margin-left: 12px;
-      &:before{content: '⦿ '}
-      &:hover{color:var(--head1)}
-      &.active{color:var(--head1)}
+    &:not([open]) summary {
+      border-radius: 12px;
+      &::after {content: "▸"}
     }
-    #lvl-2 {
-      margin-left: 16px;
-      &:before{content:'○ '}
-      &:hover{color:var(--head2)}
-      &.active{color:var(--head2)}
+    div {
+      padding: 10px 0 14px;
+      background: var(--panel);
+      border-radius: 0 12px 12px 12px;
     }
-    #lvl-3 {
-      margin-left: 20px;
-      &:before{content:'✸ '}
-      &:hover{color:var(--head3)}
-      &.active{color:var(--head3)}
+    button {
+      display: block;
+      width: 100%;
+      padding: 5px 16px;
+      text-align: left;
+      font: inherit;
+      font-size: .92rem;
+      line-height: 1.4;
+      color: var(--txt);
+      background: none;
+      border: 0;
+      &::before {
+	content: "";
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	margin-right: 9px;
+	vertical-align: .1em;
+	border: 1px solid var(--txt);
+	background: var(--txt);
+      }
+      &:hover, &:focus-visible {
+	background: var(--highlight);
+	color: var(--on-highlight);
+	border-radius: 8px;
+      }
+    }
+
+    .nested {
+      padding-left: 12px;
+      border-left: 1px solid var(--txt);
+      &::before {background: none}
     }
   }
 
-  article {
-    grid-area: content;
-    width: 800px;
-    margin: 0 auto;
-    header {
-      gap:16px;
-      padding:16px 20px;
-      align-items:start;
-      flex-direction:column;
-      border: var(--border);
-      background: var(--surface);
-      border-bottom:var(--dashed);
-      div{align-items:center;width:100%}
-      #title {
-        font-size:28px;
-        line-height:1.2;
-      }
-      #title, p {margin:0 auto}
-      date{color:var(--subtle);font-size:14px;margin-right:auto}
-      span {
-        font-size: 15px;
-        cursor: pointer;
-        &:before{content: '#'}
-        &:hover{color: var(--red)}
-      }
+  .graph-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--pill);
+    color: var(--txt);
+    font: inherit;
+    font-size: .8rem;
+    line-height: 1;
+    cursor: pointer;
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
     }
-
-    #prologue{
-      padding:20px;
-      color:var(--subtle);
-      border:var(--dashed);
-    }
-
-    #content {
-      padding:16px 0;
-      line-height: 1.7;
-      border: var(--border);
-      flex-direction: column;
-      border-top:var(--dashed);
-      background: var(--surface);
-
-      blockquote{
-        margin:12px 0;
-        padding:8px 0;
-        color:var(--rosa);
-        text-align:center;
-        background:var(--bg);
-        border:1px dashed var(--red);
-      }
-
-      p{margin:0 20px}
-      code{
-        padding:2px 4px;
-        font-weight:bold;
-        border-radius:2px;
-        color:var(--subtle);
-        border:var(--border);
-        background:var(--bg);
-      }
-      p,b{font-size:15px}
-      b+ul{margin-top:4px}
-      b{margin:0;white-space:nowrap}
-      a{display:inline;font-weight:600;color:var(--ao)}
-      h1 {
-        font-size:22px;
-        margin-left:16px;
-        color:var(--head1);
-        &:before{content:'◉ '}
-        ~ ul li{margin-left:40px}
-        ~ p{margin:4px 24px 8px 28px}
-        ~ b p, ~ b, ~ a{margin-left:28px}
-      }
-      h2 {
-        font-size:20px;
-        margin-left:24px;
-        color:var(--head2);
-        &:before{content:'○ '}
-        ~ ul li{margin-left:48px}
-        ~ p{margin:4px 24px 8px 36px}
-        ~ b p, ~ b, ~ a{margin-left:36px}
-      }
-      h3 {
-        font-size:18px;
-        margin-left:32px;
-        color:var(--head3);
-        &:before{content:'✸ '}
-        ~ ul li{margin-left:56px}
-        ~ p{margin:4px 24px 8px 44px}
-        ~ b p, ~ b, ~ a{margin-left:44px}
-      }
-
-      h4 {
-        font-size:16px;
-        margin-left:40px;
-        color:var(--head4);
-        &:before{content:'✿ '}
-        ~ ul li{margin-left:60px}
-        ~ p{margin:4px 24px 8px 52px}
-        ~ b p, ~ ul li, ~ b, ~ a{margin-left:52px}
-      }
-
-      b ~ p {margin-bottom:4px}
-
-      ul {
-        gap: 8px;
-        margin-bottom: 12px;
-        li {
-          display: inline;
-          line-height: 1.5;
-          text-indent: -10px;
-          &:before{content:'• '}
-        }
-      }
-      img{width: 100%;margin-top:16px}
-
-      hr{margin:20px 0}
+    &:hover, &:focus-visible {
+      border-color: var(--txt);
+      background: var(--highlight);
+      color: var(--on-highlight);
     }
   }
 }
 
-@media (max-width: 1300px){
-  #sidebar {display:none}
+dialog {
+  width: min(760px, calc(100vw - 32px));
+  p {margin: 12px 0 0; font-size: .85rem}
+  canvas {
+    display: block;
+    width: 100%;
+    height: min(55vh, 520px);
+    margin-top: 12px;
+    border: 1px solid var(--txt);
+    border-radius: 14px;
+    background:
+      linear-gradient(var(--line-faint) 1px, transparent 1px) 0 0 / 20px 20px,
+      linear-gradient(90deg, var(--line-faint) 1px, transparent 1px) 0 0 / 20px 20px,
+      var(--bg);
+    touch-action: none; /* the canvas handles drag and pinch itself */
+    cursor: grab;
+  }
 }
-@media (max-width: 1100px){
-  #nav {display:none}
-}
+

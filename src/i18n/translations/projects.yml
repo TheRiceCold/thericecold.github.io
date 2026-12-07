@@ -129,68 +129,6 @@ es:
         desc: Un proyecto antiguo para mi bootcamp de desarrollo web completo.
         tags: [nextjs, reactjs]
 
-fil:
-  page: Aking mga gawa
-  category: Mga kaurián
-  shortcuts: [Mga tampók, Mga pasadyâ, Mga payák, Mga sínupan]
-  feature:
-    label: Mga Tampók
-    list:
-      - name: Likhâ
-        link: https://github.com/thericecold/likha
-        desc: Isang matindí at banat na pangwasto ng sulatin sa commandline.
-        tags: [c++, terminal]
-      - name: Larô Engine
-        link: https://github.com/thericecold/laro
-        desc: Isang langkág na pangawâ ng larô.
-        tags: [c++, grápikó, písiká]
-      - name: Astíg
-        link: https://github.com/thericecold/thericecold.github.io
-        desc: >-
-          Isang maraminhang wikang na pasimundán na pahinaryang pansarili.
-        tags: [javascript, astro, pasimundán]
-
-  config:
-    label: Mga Pasadyâ
-    list:
-      - name: dots
-        link: https://github.com/thericecold/dots
-        desc: Pasadyâng hain na "riced" sa NixOS.
-        tags: [nixos, hyprland, unixporn]
-      - name: Kaivim
-        link: https://github.com/thericecold/kaivim
-        desc: Isang pasadyâng Neovim isinalubitbít sa Nix na buô kalakíp ang NVF.
-        tags: [neovim, nix, lua]
-      - name: Kimacs
-        link: https://github.com/thericecold/kimacs
-        desc: Isang pasadyâng Emacs na isinalubitbít sa Nix.
-        tags: [elisp, emacs, nix]
-
-  simple:
-    label: Mga Payák
-    list:
-      - name: Lagumbuhay
-        link: https://github.com/thericecold/lagumbuhay
-        desc: Isang pasimundáng lagumuhay na isulat sa Typst.
-        tags: [typst, pasimundán, kasulatán]
-      - name: fzf-lua-projectile
-        link: https://github.com/thericecold/fzf-lua-projectile
-        desc: Isang salubitbít sa Neovim pang hanap ng mga gawang git gamit ang fzf-lua.
-        tags: [neovim, lua, fzf]
-
-  archive:
-    label: Mga Sínupan
-    list:
-      - name: Kaizen
-        link: https://github.com/thericecold/kaizen
-        desc: Isang kapáligirán ng desktop isinulat gamit ang GJS/Ags na gawâ pang Hyprland Linux.
-        tags: [typescript, gtk, hyprland]
-
-      - name: Basakayang pang mga Dalubhasà
-        link: https://github.com/thericecold/online-platform-for-professionals
-        desc: Isang lumang gawa panapos sa aking buong stack sa pagbuo ng pahinarya na bootcamp.
-        tags: [nextjs, reactjs]
-
 ja:
   page: 私のプロジェクト
   category: カテゴリ
