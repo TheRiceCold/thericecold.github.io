@@ -1,0 +1,21 @@
+html:has(dialog[open]) {overflow: hidden}
+
+dialog {
+  width: min(540px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--txt);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--txt);
+  overflow: auto; /* Or scroll */
+  scrollbar-width: none; /* Firefox, Chrome 121+, Edge 121+, Safari 18.2+ */
+  -ms-overflow-style: none; /* Legacy IE and Edge */
+  &::backdrop {background: rgba(8, 7, 12, .72)}
+  > div {padding: 18px 20px 22px}
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    padding-bottom: 12px;
+  }
+}

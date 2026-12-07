@@ -1,5 +1,4 @@
 ---
-
 import Me from '../../public/me.svg'
 import {getLanguages,getTranslations} from '../scripts/getters'
 
@@ -9,31 +8,20 @@ const
   pathSegments = url.pathname.split('/').filter(s => s),
   slug = pathSegments[1],
   languages = getLanguages().filter(l => l !== lang)
-
 ---
-
 <header>
-  {lang !== '' ? (
-    <a href="/">
-      {getTranslations(lang).title}
-    </a>) : <a href="/" data-i18n="title"/>}
+  {lang !== ''
+    ? <a class="b" href="/">{getTranslation(lang).title}</a>
+    : <a class="b" href="/" data-i18n="title"/>}
 
-  {lang !== '' ? (
-    <div>
-      <b>{getTranslations(lang).read}:</b>
-      {languages.map(l => (
-        <a href={`/${l}/${slug}`}>
-          {getTranslations(l).langName}
-        </a>
-      ))}
-    </div>
-  ) : (<>
-    <button id="langBtn" data-i18n="langName"/>
-    <i>❙</i>
-  </>)}
+  <div class="nv">
+    <nav>
+      <a href="about">About</a>
+      <a href="blog">Blog</a>
+      <!-- <a href="projects" data-i18n="links-1"/> -->
 
-  {lang !== '' ? <button id="themeBtn"/> :
-    <button id="themeBtn" data-i18n="themeVal"/>}
-
-  <button id="menuBtn">☰</button>
+      {lang !== '' ? <button id="themeBtn"/>
+      : <button id="themeBtn" data-i18n="themeVal"/>}
+    </nav>
+  </div>
 </header>

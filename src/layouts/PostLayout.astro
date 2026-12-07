@@ -1,16 +1,12 @@
 ---
 import '../styles/global.css'
 import '../styles/aside.css'
-import '../styles/blog.css'
+import '../styles/post.css'
 
 import {registerScript} from '../scripts/registerScript'
 
 import SEO from '../components/SEO.astro'
 import Header from '../components/Header.astro'
-import Footer from '../components/Footer.astro'
-import Sidebar from '../components/Sidebar.astro'
-import Navigator from '../components/Navigator.astro'
-import MobileSidebar from '../components/MobileSidebar.astro'
 
 const {
   lang, title,
@@ -78,10 +74,7 @@ window.addEventListener("scroll", () => {
   </head>
   <body>
     <Header lang={lang}/>
-    <MobileSidebar lang={lang}{...sidebar}/>
     <main>
-      <Sidebar lang={lang} {...sidebar}/>
-      <Navigator lang={lang}/>
       <article>
         <header>
           <b id="title">{title}</b>
@@ -95,7 +88,7 @@ window.addEventListener("scroll", () => {
         <slot/>
       </article>
     </main>
-    <Footer/>
+    <button id="langBtn"/>
     <script is:inline set:html={script.code}></script>
   </body>
 </html>

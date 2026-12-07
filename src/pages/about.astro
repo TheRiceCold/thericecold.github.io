@@ -1,55 +1,140 @@
 ---
-
 import {registerScript} from '../scripts/registerScript'
+import profileScript from '../scripts/profile.js?raw'
+import orbitScript from '../scripts/orbit.js?raw'
 
-import '../styles/about.css'
-import '../styles/aside.css'
+import '../styles/about/main.css'
 
-import Me from '../../public/me.svg'
+import Info from '../../public/info.svg'
+import Email from '../../public/email.svg'
 
 import Layout from '../layouts/Layout.astro'
-import Sidebar from '../components/Sidebar.astro'
-import Navigator from '../components/Navigator.astro'
-import MobileSidebar from '../components/MobileSidebar.astro'
+import Profile from '../components/Profile.astro'
 
-const name = 'Dale Walter García Hicban'
-
-const shortcuts = [
-  {isI18n: true, label: 'Projects', link:'/projects'},
-  {label: 'GitHub', link: 'https://github.com/thericecold' },
-  {label: 'X (Twitter)', link: 'https://x.com/thericecold'},
-  {label: 'Spotify', link: 'https://invite.duolingo.com/BDHTZTB5CWWKT5KLM744IL2KSY'},
-  {label: 'TikTok', link: 'https://tiktok.com/@thericecold'},
-]
-
-const script = await registerScript({page:'about'})
-
+const script = await registerScript({
+  page:'about',
+  extraScripts: [profileScript, orbitScript]
+})
 ---
-
 <Layout page="about" description="About TheRiceCold">
-  <Sidebar/><MobileSidebar/>
-  <article>
-    <h3>{name}</h3>
-    <small data-i18n-html="profession"/><hr/>
-    <ul>
-      <template data-i18n-list="summary">
-        <p data-i18n-item data-i18n-html/>
+  <header>
+    <div>
+      <h1>Dale Walter</h1>
+      <button id="infoBtn"> <Info/> </button>
+      <p data-i18n="profession"/>
+    </div>
+    <dl>
+      <template data-i18n-list="contact">
+	<dt data-i18n-item="label"/>
+	<dd data-i18n-item="data"/>
       </template>
-    </ul><hr/>
+    </dl>
+  </header> <hr/>
+  <div id="skills">
+    <div>
+      <div>
+	<h3>Software Engineering</h3>
+	<p>I design and build reliable, maintainable software systems end to end.</p>
+      </div>
+    </div>
 
-    <h4 data-i18n="education.head"/>
-    <p data-i18n-html="education.content"/><hr/>
+    <div>
+      <div>
+	<h3>Web and Mobile Development</h3>
+	<p>I build responsive websites and mobile apps that feel fast on every device.</p>
+      </div>
+    </div>
 
-    <h4 data-i18n="programming.head"/>
-    <p data-i18n-html="programming.content"/><hr/>
+    <div>
+      <div>
+	<h3>Programming</h3>
+	<p>I write clean, efficient code in a variety of languages and paradigms.</p>
+      </div>
+    </div>
 
-    <h4 data-i18n="languages.head"/>
-    <p data-i18n-html="languages.content"/><hr/>
+    <div>
+      <div>
+	<h3>Illustration</h3>
+	<p>I love illustrating in diverse styles with a variety of techniques.</p>
+      </div>
+    </div>
 
-    <h4 data-i18n="extra.head"/>
-    <p data-i18n-html="extra.content"/></hr>
-  </article>
+    <div>
+      <div>
+	<h3>Concept Art</h3>
+	<p>I create unique character designs and backgrounds in many different styles.</p>
+      </div>
+    </div>
 
-  <Navigator title="visit" shortcuts={shortcuts} />
+    <div>
+      <div>
+	<h3>Concept Development</h3>
+	<p>I design and animate commercial logos, posters, ads and more.</p>
+      </div>
+    </div>
+  </div><hr/>
+  <div id="fit">
+    <h3 class="fit-yes-title">✓ Good fit</h3>
+    <h3 class="fit-no-title">✕ Not a fit</h3>
+    <p class="fit-yes-text">
+      Performance audits, small web tools and prototypes, open source work and technical writing. I work best with a clear goal and room to start small.
+    </p>
+    <p class="fit-no-text">
+      Unpaid spec work, projects without a clear owner, shifting scope on tight deadlines, or anything built around heavy tracking and ad tech.
+    </p>
+  </div><hr/>
+  <div class="about-links">
+    <div>
+      <div class="orbit" style="height: 163.84px;">
+        <div class="orbit-ring" style="width: 244px; height: 87.84px;"/>
+        <a class="orbit-item"
+	   href="https://github.com/thericecold"
+	   target="_blank"
+	   rel="noopener"
+	   data-label="GitHub"
+	   draggable="false"
+	   style="transform: translate(250px, 53.92px) scale(0.86); opacity: 0.7; z-index: 5;">
+	  <svg viewBox="0 0 24 24">
+	    <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/>
+	  </svg>
+	</a>
+	<a class="orbit-item"
+	   href="mailto:dalewaltergh@gmail.com"
+	   target="_blank"
+	   rel="noopener"
+	   data-label="Email"
+	   draggable="false"
+	   style="transform: translate(128px, 97.84px) scale(1.1); opacity: 1; z-index: 10;"><Email/>
+	</a>
+	<a class="orbit-item"
+	   href="#blog"
+	   data-label="RSS"
+	   draggable="false"
+	   style="transform: translate(6px, 53.92px) scale(0.86); opacity: 0.7; z-index: 5;">
+	  <svg viewBox="0 0 24 24">
+	    <path d="M5 19h.01M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>
+	  </svg>
+	</a>
+	<a class="orbit-item"
+	   href="https://example.com/resume.pdf"
+	   target="_blank" rel="noopener"
+	   data-label="Résumé"
+	   draggable="false"
+	   style="transform: translate(128px, 10px) scale(0.62); opacity: 0.4; z-index: 0;">
+	  <svg viewBox="0 0 24 24">
+	    <path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>
+	  </svg>
+	</a>
+      </div>
+      <p class="orbit-caption">
+	<b class="orbit-label"/>
+	<small>Drag the ring to spin it</small>
+      </p>
+    </div>
+    <div class="about-notes">
+      <p>When you write, please include the context, the goal and any deadline.</p>
+      <p class="quote">“Small tools, sharp edges.”</p>
+    </div>
+  </div>
   <script is:inline set:html={script.code}/>
-</Layout>
+  </Layout>

@@ -5,11 +5,10 @@ Ultra lightweight and blazingly fast multilingual website using *Bun* + *AstroJS
 This website serves as documentation of my professional background, projects and insights.
 
 *** Setup
-
 **** Bare
 *Prerequisite:* =Bun v1.3=
 + Clone the repo:
-  =git clone https://github.com/thericecode/thericecold.github.io=
+  =git clone https://github.com/TheRiceCode/TheRiceCold.github.io=
 + Install modules:
   =bun install=
 + Run server:
@@ -23,7 +22,7 @@ This website serves as documentation of my professional background, projects and
   -p 4321:4321 \
   oven/bun:alpine \
   sh -c "bun i; bun run dev -- --host"
-+#end_src
+#+end_src
 
-**** With Nix
-+ Just run =nix-shell=, then run =bun dev=.
+**** Nix
++ Run =nix-shell=, then =bun dev= OR simply run =nix-shell --command 'bun dev'=

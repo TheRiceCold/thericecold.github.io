@@ -1,26 +1,17 @@
 ---
-import {registerScript} from '../scripts/registerScript'
-
 import '../styles/projects.css'
-import '../styles/aside.css'
-
 import Layout from '../layouts/Layout.astro'
-import Sidebar from '../components/Sidebar.astro'
-import Navigator from '../components/Navigator.astro'
-import MobileSidebar from '../components/MobileSidebar.astro'
+import {registerScript} from '../scripts/registerScript'
 
 const script = await registerScript({ page: 'projects' })
 const categories = ['feature', 'config', 'package', 'old', 'simple']
-
 ---
 <Layout description="TheRiceCold's projects" page="projects">
-  <Sidebar/><MobileSidebar/>
+  <h2 data-i18n="page"/><br/>
+  <p data-i18n="description"/><hr/>
 
-  <section>
-    <h2 data-i18n="page"/><br>
-    <p data-i18n="description"/><hr>
-
-    {categories.map(c => (<>
+  {categories.map(c => (
+    <>
       <h3 data-i18n={c+".label"}/>
       <article>
         <template data-i18n-list={c+".list"}>
@@ -35,9 +26,6 @@ const categories = ['feature', 'config', 'package', 'old', 'simple']
 	  </div>
 	</template>
       </article>
-    </>))}
-  </section>
-
-  <Navigator title="category" shortcuts="shortcuts" />
-  <script is:inline set:html={script.code}></script>
+    </>
+  ))} <script is:inline set:html={script.code}></script>
 </Layout>

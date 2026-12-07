@@ -1,11 +1,14 @@
 en:
   page: About me
   visit: Visit
-  profession: >-
-    <i id="term">Programmer</i> |
-    <i id="term">Artist</i> |
-    <i id="term">Writer</i> |
-    <a>View resume</a>
+  profession: Programmer | Artist | Writer
+  contact:
+    - label: Email
+      data: thericecold@proton.me
+    - label: Phone
+      data: '+639701498672'
+    - label: Country
+      data: Philippines
   summary:
     - >-
       To put it bluntly, my aspiration to work in the field of
@@ -17,215 +20,27 @@ en:
       <b id="term">game development</b>.
       However, I should note that I also hold some experience in
       <b id="term">full-stack development</b>.
-    - >-
-      <br>I am fluent in both <u>English</u> and <b id="term">Tagalog</b>,
-      and I can communicate in <u>Spanish</u>,
-      although I would like it to be <u>spoken slowly</u>.
-    - >-
-      Above all, I regard myself a <u>valuable</u> asset to all
-      I've worked with. I am always willing to take on new tasks
-      and <u>adapt</u> to changing surroundings.
-      I'm essencially practioner of <b id="term">autodidactism</b>.
-  resume: Resume
-  education:
-    head: 🎓 Education
-    content: >-
-      • <b id="term">BSEMC</b>/<b id="term">Game Development</b> |
-      <i id="term">University of Caloocan City</i> | 2017-2021<br>
-      • <b id="term">Software Engineering</b> |
-      <i id="term">Avion School</i> | 2022-2023
-  programming:
-    head: 👨‍💻 Programming
-    content: >-
-      <b id="term">C</b> |
-      <b id="term">C++</b> |
-      <b id="term">ELisp</b> |
-      <b id="term">JavaScript</b> |
-      <b id="term">Python</b> |
-      <b id="term">Nix</b>
-  languages:
-    head: 🗣️ Spoken Languages
-    content: >-
-      English: <b>C1</b> |
-      Spanish: <b>B2</b> |
-      Tagalog: Native
-  extra:
-    head: More Info
-    content: >-
-      <b>Homosapien</b> |
-      <b>Filipino (Tagalog)</b> |
-      <b id="term">Gen Z</b> |
-      177cm | <b id="term">2B Hair</b>
-  glossary:
-    - term: programmer
-      description: >-
-        A programmer is a professional who writes, tests, and
-        maintains the code that tells computers and
-        software applications how to function.
-        They act as a translator, turning human-readable instructions
-        into computer-executable languages like
-        Python, JavaScript, Java, or C++.
-      related:
-        - python,
-        - javascript,
-        - c++,
-        - software development,
-        - game development,
-        - full-stack development,
-        - software engineering  
-    - term: game development
-      description: Game development is the multidisciplinary process of creating a video game. It encompasses every stage of production—from the initial concept, design, coding, and artistry to sound design, testing, and final release. Development can be handled by a single solo developer or a large, specialized studio.
-      related: [BSEMC, software engineering]
-    - term: full-stack development
-      description: >-
-        Full-stack web development involves building both the
-        <u>front-end</u> (user-facing interface) and
-        <u>back-end</u> (server logic and database) of a website.
-        It requires mastering HTML/CSS/JavaScript for the client side,
-        a server language like Node.js or Python, and
-        database management with tools like MongoDB or SQL.
-    - term: tagalog
-      description: >-
-        Tagalog is an Austronesian language native to the ethnic
-        Tagalog people, primarily spoken in the Philippines,
-        particularly in Manila, Central Luzon, and surrounding provinces.
-    - term: bsemc
-      title: BSEMC
-      description: >-
-        BSEMC stands for Bachelor of Science in Entertainment and Multimedia Computing. It is a 4-year degree program that integrates computing principles with creative arts. Students typically specialize in either <u>Game Development</u> or <u>Digital Animation Technology</u>, learning to create interactive software, 2D/3D assets, audio design, and visual effects.
-      related: [game development, software engineering]
-    - term: university of caloocan city
-      title: university of caloocan city (Philippines)
-      description: >-
-        The University of Caloocan City is a public-type
-        local university established in 1971 and
-        formerly called Caloocan City Community College and
-        Caloocan City Polytechnic College.
-      related: [BSEMC, avion school]
-    - term: software engineering
-      description: >-
-        Software engineering is the systematic process of designing,
-        developing, testing, and maintaining computer applications.
-        It applies engineering principles and computer science
-        to build scalable, reliable, and efficient software solutions
-        that solve real-world problems.
-      related: [avion school, full-stack development, software development]
-    - term: avion school
-      description: Avion School is an online school that teaches Filipinos to become software engineers globally. An online course that teaches how actual software engineers work through personalized hands-on projects.
-      related: [software engineering, full-stack development, software development]
-    - term: elisp
-      title: Emacs Lisp
-      description: Emacs Lisp is a dialect of the Lisp programming language used specifically to configure, extend, and program the GNU Emacs text editor. It acts as both the extension language and the primary implementation language for the editor; most of Emacs' built-in features (like Org-mode and Magit) are written entirely in Elisp.
-    - term: javascript
-      description: JavaScript (JS) is a lightweight, text-based programming language primarily used to create interactive and dynamic content on websites. Alongside HTML (which structures web content) and CSS (which designs its appearance), JavaScript serves as the third core technology powering the modern World Wide Web.
-    - term: python
-      description: Python is a highly versatile, beginner-friendly programming language famous for its clean, English-like syntax and emphasis on readability. It is widely used for web development, data analysis, automation, and artificial intelligence.
-    - term: gen z
-      description: Generation Z  refers to the demographic cohort of individuals born between <u>1997</u> and <u>2012</u>. Known as true <i>"digital natives,"</i> they were raised with smartphones, social media, and Web 2.0. This generation is highly pragmatic, socially conscious, and places a strong emphasis on mental health and inclusivity.
-    - term: ❥ read more (if you want)
-      title: More about me
-      description: >-
-        I haven't written much about my skills in arts.
-        And you might be wondering why I only have a few drawings
-        and almost all of them are quite old.<br>
-        For info, arts or drawing specifically is my first actual
-        professional level skill.
-        <br>I started learning to draw at early childhood due to
-        exposure to cartoons and video games.
-        <br>In fact, the reason I was studied game development was to
-        create cool video games. I didn't coding or at least I didn't
-        expect it to be as difficult as it is.
-        <br>Basically, programming started to takeover because the
-        more I learn it, the better and the more I because a
-        necesity in my class. Because almost everyone can draw,
-        a few are willing to code. <br>Nowadays I draw a lot,
-        lot less than usual, also back issues(not severe).
-      related: []   
 
 es:
   page: Sobre mí
   visit: Ir a
-  profession: Programador | Artista | <a>Ver currículum</a>
-  summary:
-    - >-
-      Simplemente, la razón por qué me importa trabajar en desallorrar de software
-    - >-
-      Mi principio es trabjar en desallorar de video juegos. Sin embargo, también tengo experiencias en
-    - >-
-      Hablo fluido ambos Ingles y Tagalo, y puedo comunicar en Castellano, pero lo quisiera que se me hable lentamente.
-    - >-
-      Por lo tanto, me considero que
-  resume: Currículum
-  education:  
-    head: Education
-    content: >-
-      • <b id="term">BSEMC</b>/<b id="term">Game Development</b> | <i id="term">Universidad de Ciudad de Caloocan</i> | 2017-2021<br>
-      • <b id="term">Software Engineering</b> | <i id="term">Avion School</i> | 2022-2023
-
-
-fil:
-  page: Tungkól sakin
-  visit: Tumungò sa
-  profession: Tagaprograma | Alagad ng̃ sining | <a>Tingnán ang lagumbuhay</a>
-  summary:
-    - >-
-      Sa makatuwid, ang ibig ko sa pagtrabaho sa larangan ng buo ng software ay mula sa kakayahan kong pangsining at paglulutas gamit ang lohika.
-    - >-
-      Ang
-    - >-
-      Ako ay pluwido sa pananalita ng Ingles at Tagalog, at kaya din makipagtalakayan sa wiking kastila, ngunit nais ko na ay mabagal napananalita.
-    - >-
-      Sa kabuuan, ako ay naniniwala sa aking halaga at bilang sa aking mga nakatrabaho. Ako ay mahilig matuto at lagi handa sa kahit ano mang gawain, pati sa pakikibagay sa aking nasasakupan.
-  programming: Mg̃a wikang pangprograma
-  education:
-    head: Edukasyon
-    content: >-
-      • <b id="term">BSEMC</b>/<b id="term">Game Development</b> | <i id="term">University of Caloocan City</i> | 2017-2021<br>
-      • <b id="term">Software Engineering</b> | <i id="term">Avion School</i> | 2022-2023
-  languages:
-    label: Mg̃a sinasalitang wika
-    content: 'Inglés: C1 | Kastilà: B2 | Tagalog: Tubò'
-  extra:
-    label: karagdagang batid
-    content: 'Homosapyen | Henerasyón Z | Awstronesyo | 177cm kaliit | 2B na buhok'
+  profession: Programador | Artista | Escritor
+  contact:
+    - label: Email
+      data: thericecold@proton.me
+    - label: Teléfono
+      data: '+639701498672'
+    - label: País
+      data: Filipinas
 
 ja:
   page: について
   visit: 訪問
-  profession: プログラマー | 芸術家 | <a>履歴書を見る</a>
+  profession: プログラマー | 芸術家 | ライタ
   summary: >-
     私は大学でアートとゲーム開発を学び、フルスタックWeb開発ブートキャンプを修了しました。私は英語とタガログ語を流暢に話します。また、B1レベルのスペイン語も多少理解できます。ソフトウェア開発は、私の創造的な才能と問題解決能力を融合できる職業です。
-  resume: 履歴書
-  education:
-    head: Education
-    content: >-
-      • <b id="term">BSEMC</b>/<b id="term">Game Development</b> | <i id="term">University of Caloocan City</i> | 2017-2021<br>
-      • <b id="term">Software Engineering</b> | <i id="term">Avion School</i> | 2022-2023
-  programming: プログラミング言語
-  languages:
-    label: 話されている言語
-    content: '英語: C1 | スペイン語: B2 | タガログ語: 母語話者'
-  extra:
-    label: 追加情報
-    content: '性別: XY | MBTI: INTP | 世代: Z | 国: フィリピン'
-  follow: ついてきて。
 
 de:
   page: über
   visit: Besuch
-  profession: Programmierer | Künstler | <a>Lebenslauf anzeigen</a>
-  summary: >-
-    Ich habe Arts and Game Development an der Hochschule studiert und ein
-    Full-Stack-Webentwicklungs-Bootcamp abgeschlossen. Ich spreche fließend
-    Englisch und Tagalog. Ich verstehe auch etwas Spanisch auf dem Niveau B1.
-    Softwareentwicklung ist eine Profession, die es mir erlaubt, meine kreativen
-    Talente und meine Fähigkeiten im Problemlösen zu vereinen.
-  resume: Lebenslauf
-  programming: Programmiersprachen
-  languages:
-    label: gesprochene Sprachen
-    content: 'Englisch: C1 | Spanisch: B2 | Tagalog: Muttersprachler  '
-  extra:
-    label: zusätzliche Informationen
-    content: 'Geschlecht: XY | MBTI: INTP | Generation: Z | Nation: Philippinen'
-  follow: Folge mir
+  profession: Programmierer | Künstler | Schriftsteller
