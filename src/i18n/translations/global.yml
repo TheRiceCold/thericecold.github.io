@@ -6,7 +6,7 @@ en:
   light: Light
   dark: Dark
   footer: This is a footer.
-  links: [About, Blog, Projects, Artworks]
+  links: [About, Projects, Blog, Gallery]
 
 es:
   langName: Español
@@ -15,7 +15,7 @@ es:
   system: Sistema
   light: Claro
   dark: Oscuro
-  links: [Sobre mí, Blog, Proyectos, Dibujos]
+  links: [Sobre mí, Proyectos, Blog, Galería]
 
 ja:
   langName: 日本語
@@ -24,7 +24,7 @@ ja:
   system: システム
   light: 光
   dark: 暗い
-  links: [私, ブログ, プロジェクト, 年表]
+  links: [私, プロジェクト, ブログ, 画廊]
 
 de:
   langName: Deutsch
@@ -33,4 +33,4 @@ de:
   system: System
   light: Licht
   dark: Dunkel
-  links: [über mich, Blog, Projekte, Kunstwerke]
+  links: [über mich, Projekte, Blog, Galerie]

@@ -1,4 +1,5 @@
 @import "../dialog.css";
+@import "../tab-button.css";
 
 dialog {
   .type-name {
@@ -16,25 +17,7 @@ dialog {
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 14px;
-    .profile-tab {
-      padding: 8px 13px;
-      border: 1px solid var(--line);
-      border-radius: 99px;
-      background: var(--pill);
-      color: var(--txt);
-      font: inherit;
-      font-size: .8rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .profile-tab[aria-selected="true"] {
-      border-color: var(--txt);
-      background: var(--txt);
-      color: var(--bg);
-    }
   }
-
   #panel {padding-top: 16px}
 
   /* Socionics: the base and creative functions as two linked circles. */
