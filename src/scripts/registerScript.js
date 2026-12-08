@@ -41,7 +41,7 @@ const themeStore = (() => {
 export const registerScript = async({
   page = '',
   extraScripts = [],
-  noSidebar = false,
+  extraTranslations = [],
 } = {}) => {
   const isBlog = page === '' || page === undefined
   return await minify(`
@@ -51,14 +51,13 @@ const $ = selector => document.querySelector(selector);
 (()=>{
   ${outlineScript}
 
-  // Setup i18n
   const languages = ${loadYaml('./src/i18n/languages.yml')}
   ${isBlog ?
     `const translations = ${loadYaml("./src/i18n/translations/global.yml")}`
     : `${langStoreScript}
-       ${registerTranslations('sidebar-blog')}
        ${registerTranslations('global')}
        ${registerTranslations(page)}
+       ${extraTranslations.map(d => registerTranslations(d))}
 
        $('#langBtn').onclick = () => {
 	 langStore.next()
@@ -74,15 +73,7 @@ const $ = selector => document.querySelector(selector);
     drawPageOutline()
   }
   themeStore.apply()
-
-  // i18n Rebind Elements
-  ${!isBlog ?
-    `langStore.onRebind(() => {
-      // Sidebar dropdown
-      for (const b of document.querySelectorAll('#dropdownBtn'))
-        b.onclick = () => b.nextElementSibling.classList.toggle('show')
-    })` : ''}
-    })();
+})();
 
 ${memoryReportScript}
 ${extraScripts.join('')}`,{toplevel:true,compress:true,mangle:true})

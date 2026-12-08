@@ -192,15 +192,15 @@ function openProfile() {
   dialog.innerHTML = `
     <div>
       <h2>Typology</h2>
-      <div id="tabs" role="tablist">
-        ${tabs.map(t => `<button class="profile-tab" role="tab" data-tab="${t.id}">${t.label}</button>`).join('')}
+      <div id="tabs">
+        ${tabs.map(t => `<button data-tab="${t.id}">${t.label}</button>`).join('')}
       </div>
-      <div class="profile-panel" role="tabpanel"/>
+      <div id="panel"/>
       <p class="muted profile-note">Self-reported types. Chart scores are rough approximations, not test results, and typology systems describe tendencies, not diagnoses.</p>
     </div>`
 
-  const panel = dialog.querySelector('.profile-panel')
-  const tabButtons = [...dialog.querySelectorAll('.profile-tab')]
+  const panel = dialog.querySelector('#panel')
+  const tabButtons = [...dialog.querySelectorAll('#tabs button')]
 
   function showTab(id) {
     panel.innerHTML = tabs.find(t => t.id === id).render()

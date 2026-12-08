@@ -1,0 +1,10 @@
+#tabs button {
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--pill);
+  color: var(--txt);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1;
+}

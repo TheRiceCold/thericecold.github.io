@@ -405,16 +405,17 @@ function openGraph() {
   canvas.addEventListener('pointercancel', onPointerUp)
   addEventListener('resize', onResize)
 
-
   dialog.addEventListener('close', () => {
     cancelAnimationFrame(frameRequest)
     removeEventListener('resize', onResize)
     simulationBytes = 0
     canvas.width = canvas.height = 0
     dialog.remove()
+    renderMemoryReport()
   })
 
   scheduleFrame()
+  renderMemoryReport()
 }
 
 $('.graph-open').onclick = openGraph
