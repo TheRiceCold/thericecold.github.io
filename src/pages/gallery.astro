@@ -1,0 +1,19 @@
+---
+import '../styles/gallery.css'
+import Layout from '../layouts/Layout.astro'
+import {registerScript} from '../scripts/registerScript'
+
+const script = await registerScript({ page: 'gallery' })
+---
+<Layout description="TheRiceCold's gallery" page="gallery">
+  <h1>Gallery</h1>
+  <div id="tabs" role="group">
+    <button id="pillBtn" data-medium="All">All</button>
+    <button id="pillBtn" data-medium="Digital" >Digital</button>
+    <button id="pillBtn" data-medium="Traditional">Traditional</button>
+    <button id="pillBtn" data-medium="Mixed media">Mixed media</button>
+  </div>
+  <p class="muted gallery-count"/>
+  <div class="gallery-grid"/>
+  <script is:inline set:html={script.code}/>
+</Layout>

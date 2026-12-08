@@ -72,13 +72,16 @@ function renderMemoryReport() {
 
   memoryReport.innerHTML = `
     <summary>Memory ≈ ${formatBytes(total)}</summary>
-    <div class="memory-body">
+    <div>
       <dl>
         ${lines}
-        <div class="line total"><dt>Estimated total</dt><dd>${formatBytes(total)}</dd></div>
+        <div class="line total">
+          <dt>Estimated total</dt>
+          <dd>${formatBytes(total)}</dd>
+        </div>
       </dl>
       <p class="muted">Calculated from what the page can measure; browsers do not expose exact per-tab memory. Lines marked n/a are left out of the total.</p>
-      <button id="memory-refresh">Recalculate</button>
+      <button id="pillBtn">Recalculate</button>
     </div>`;
 }
 

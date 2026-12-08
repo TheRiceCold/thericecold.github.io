@@ -193,7 +193,7 @@ function openProfile() {
     <div>
       <h2>Typology</h2>
       <div id="tabs">
-        ${tabs.map(t => `<button data-tab="${t.id}">${t.label}</button>`).join('')}
+        ${tabs.map(t => `<button id="pillBtn" data-tab="${t.id}">${t.label}</button>`).join('')}
       </div>
       <div id="panel"/>
       <p class="muted profile-note">Self-reported types. Chart scores are rough approximations, not test results, and typology systems describe tendencies, not diagnoses.</p>
