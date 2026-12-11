@@ -1,14 +1,15 @@
 @import "../dialog.css";
 
 dialog {
-  .type-name {
+  p {margin: 0 0 10px; font-size: .85rem}
+
+  #type {
     margin-bottom: 2px;
     font-size: 1.15rem;
     font-weight: 700;
   }
 
-  .caption {text-align: center; font-size: .75rem}
-  .profile-note {margin: 14px 0 0; font-size: .75rem}
+  svg.enneagram + p {text-align: center; font-size: .75rem}
 
   /* One pill per typology system; the selected one is filled. */
   #tabs {
@@ -16,8 +17,16 @@ dialog {
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 14px;
+    button[aria-selected="true"] {
+      border-color: var(--txt);
+      background: var(--txt);
+      color: var(--bg);
+    }
   }
-  #panel {padding-top: 16px}
+  #panel {
+    padding-top: 16px;
+    + p {margin: 14px 0 0; font-size: .75rem}
+  }
 
   /* Socionics: the base and creative functions as two linked circles. */
   .pair {
@@ -41,26 +50,20 @@ dialog {
     .pair-code {fill: var(--txt); font: 700 26px var(--font)}
     .pair-code-base {fill: var(--bg)}
   }
-}
 
-/* Rows used by the trait lists and the fact lists. */
-.traits {
-  margin: 14px 0 0;
-  dd {margin: 0}
-}
-
-.trait {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2px 12px;
-  padding: 8px 0;
-  border-top: 1px solid var(--line);
-  font-size: .85rem;
-}
-
-.trait-note {
-  grid-column: 1 / -1;
-  font-size: .78rem;
+  .traits {
+    margin: 14px 0 0;
+    .trait {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2px 12px;
+      padding: 8px 0;
+      border-top: var(--dashed);
+      font-size: .85rem;
+      dd {margin: 0}
+      #note {grid-column: 1/-1; font-size: .78rem;color: var(--muted)}
+    }
+  }
 }
 
 /* Big Five: the radar chart. */
@@ -81,8 +84,8 @@ dialog {
   }
 
   .radar-shape {
-    fill: var(--highlight);
-    fill-opacity: .26;
+    fill: var(--txt);
+    fill-opacity: .15;
     stroke: var(--txt);
     stroke-width: 2;
     stroke-linejoin: round;
@@ -91,33 +94,29 @@ dialog {
   .radar-dot {fill: var(--txt)}
 }
 
-
-
 /* Cognitive functions: one bar per function. */
 .stack-row {
   padding: 8px 0;
-  border-top: 1px solid var(--line);
+  border-top: var(--dashed);
   font-size: .85rem;
-  small {display: block; font-size: .78rem}
-}
-
-.stack-title {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.bar {
-  height: 10px;
-  margin: 6px 0 4px;
-  border-radius: 99px;
-  background: var(--panel);
-  i {
-    display: block;
-    height: 100%;
-    border-radius: 99px;
-    background: var(--txt);
+  #title {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
   }
+  .bar {
+    height: 10px;
+    margin: 6px 0 4px;
+    border-radius: 99px;
+    background: var(--panel);
+    i {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--txt);
+    }
+  }
+  small {display: block; font-size: .78rem}
 }
 
 /* Enneagram: the figure with the core type, wing and tritype marked. */

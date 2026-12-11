@@ -1,7 +1,6 @@
 (() => {
-  const orbit = $('.orbit')
+  const orbit = $('#orbit')
   const ring = $('.orbit-ring')
-  const label = $('.orbit-label')
   const items = [...orbit.querySelectorAll('.orbit-item')]
   if (!items.length) return
 
@@ -59,7 +58,7 @@
     // Show the name of the icon nearest the front.
     const name = items[mod(Math.round((FRONT - angle) / step), items.length)].dataset.label
     if (name !== shownName) {
-      label.textContent = name
+      $('#caption b').textContent = name
       shownName = name
     }
   }

@@ -88,7 +88,7 @@ function openGraph() {
   dialog.innerHTML = `
     <div>
       <h2>Graph View</h2>
-      <small>Drag to pan or move a note, pinch or scroll to zoom, tap a note to open it.</small>
+      <p id="muted">Drag to pan or move a note, pinch or scroll to zoom, tap a note to open it.</p>
       <canvas/>
     </div>`
   document.body.append(dialog)

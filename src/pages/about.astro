@@ -13,6 +13,7 @@ import Profile from '../components/Profile.astro'
 
 const script = await registerScript({
   page:'about',
+  extraTranslations: ['profile'],
   extraScripts: [profileScript, orbitScript]
 })
 ---
@@ -21,7 +22,7 @@ const script = await registerScript({
     <div>
       <h1>Dale Walter</h1>
       <button id="infoBtn"> <Info/> </button>
-      <p data-i18n="profession"/>
+      <small data-i18n="profession"/>
     </div>
     <dl>
       <template data-i18n-list="contact">
@@ -34,45 +35,48 @@ const script = await registerScript({
     <div>
       <div>
 	<h3>Software Engineering</h3>
-	<p>I design and build reliable, maintainable software systems end to end.</p>
+	<p id="muted">
+	  I design and build reliable, maintainable software systems end to end.
+	</p>
       </div>
     </div>
 
     <div>
       <div>
 	<h3>Web and Mobile Development</h3>
-	<p>I build responsive websites and mobile apps that feel fast on every device.</p>
+	<p id="muted">I build responsive websites and mobile apps that feel fast on every device.</p>
       </div>
     </div>
 
     <div>
       <div>
 	<h3>Programming</h3>
-	<p>I write clean, efficient code in a variety of languages and paradigms.</p>
+	<p id="muted">I write clean, efficient code in a variety of languages and paradigms.</p>
       </div>
     </div>
 
     <div>
       <div>
 	<h3>Illustration</h3>
-	<p>I love illustrating in diverse styles with a variety of techniques.</p>
+	<p id="muted">I love illustrating in diverse styles with a variety of techniques.</p>
       </div>
     </div>
 
     <div>
       <div>
 	<h3>Concept Art</h3>
-	<p>I create unique character designs and backgrounds in many different styles.</p>
+	<p id="muted">I create unique character designs and backgrounds in many different styles.</p>
       </div>
     </div>
 
     <div>
       <div>
 	<h3>Concept Development</h3>
-	<p>I design and animate commercial logos, posters, ads and more.</p>
+	<p id="muted">I design and animate commercial logos, posters, ads and more.</p>
       </div>
     </div>
   </div><hr/>
+
   <div id="fit">
     <h3 class="fit-yes-title">✓ Good fit</h3>
     <h3 class="fit-no-title">✕ Not a fit</h3>
@@ -83,9 +87,9 @@ const script = await registerScript({
       Unpaid spec work, projects without a clear owner, shifting scope on tight deadlines, or anything built around heavy tracking and ad tech.
     </p>
   </div><hr/>
-  <div class="about-links">
+  <div id="links">
     <div>
-      <div class="orbit" style="height: 163.84px;">
+      <div id="orbit" style="height: 163.84px;">
         <div class="orbit-ring" style="width: 244px; height: 87.84px;"/>
         <a class="orbit-item"
 	   href="https://github.com/thericecold"
@@ -126,14 +130,11 @@ const script = await registerScript({
 	  </svg>
 	</a>
       </div>
-      <p class="orbit-caption">
-	<b class="orbit-label"/>
-	<small>Drag the ring to spin it</small>
-      </p>
+      <p id="caption"> <b/> <small>Drag the ring to spin it</small> </p>
     </div>
-    <div class="about-notes">
+    <div id="notes">
       <p>When you write, please include the context, the goal and any deadline.</p>
-      <p class="quote">“Small tools, sharp edges.”</p>
+      <p id="quote">“Small tools, sharp edges.”</p>
     </div>
   </div>
   <script is:inline set:html={script.code}/>

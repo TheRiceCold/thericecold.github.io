@@ -60,6 +60,7 @@ body {
 
   a{text-decoration:none}
   a,button{color:inherit;cursor:pointer}
+  small, #muted{color:var(--muted)}
   main {
     margin: 0 auto;
     max-width: 760px;
@@ -73,6 +74,7 @@ body {
   h1 {
     font-size: clamp(2rem, 8vw, 3rem);
     line-height: 1.25;
+    margin: 0 0 0.5em;
   }
   h2 {
     font-size: 1.5rem;
@@ -80,8 +82,6 @@ body {
   }
   h3 {font-size:1.2rem}
   h4 {font-size:1.05rem}
-
-  small{color:var(--muted)}
 
   /* Page Outline */
   > svg {
@@ -161,22 +161,13 @@ body {
   z-index: 9;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
   background: var(--bg);
-  border: 1px solid var(--txt);
+  border: var(--border);
   border-radius: 16px;
 }
 
 #langBtn {left: 20px; padding:8px 12px}
 
 details {
-  right: 20px;
-  max-width: min(340px, calc(100vw - 40px));
-  max-height: calc(100vh - 140px);
-  overflow-y: auto;
-  scrollbar-width: none; /* Firefox, Chrome 121+, Edge 121+, Safari 18.2+ */
-  -ms-overflow-style: none; /* Legacy IE and Edge */
-}
-
-#memory {
   position: fixed;
   z-index: 9;
   right: 20px;
@@ -185,10 +176,13 @@ details {
   max-height: calc(100vh - 140px);
   overflow-y: auto;
   background: var(--bg);
-  border: 1px solid var(--txt);
+  border: var(--border);
   border-radius: 16px;
+  scrollbar-width: none; /* Firefox, Chrome 121+, Edge 121+, Safari 18.2+ */
+  -ms-overflow-style: none; /* Legacy IE and Edge */
+
   summary {
-    padding: 8px 13px;
+    padding: 8px 12px;
     font-size: .8rem;
     line-height: 1;
     white-space: nowrap;
@@ -197,7 +191,6 @@ details {
     &::-webkit-details-marker {display: none}
     &::after {content: "▴"; margin-left: 8px}
     + div {
-      padding: 0 14px 12px;
       dl {
 	margin: 0;
 	div {
@@ -205,29 +198,42 @@ details {
 	  justify-content: space-between;
 	  align-items: baseline;
 	  gap: 16px;
-	  padding: 8px 0;
-	  border-top: 1px solid var(--line);
-	  font-size: .86rem;
-	  dt {min-width: 0}
-	  dt small {display:block;font-size:.75rem}
+	  padding: 8px 12px;
+	  border-top: var(--dashed);
+	  font-size: .85em;
+	  dt {
+	    min-width: 0;
+	    small {display:block;font-size:.75rem}
+	  }
 	  dd {flex: none; margin: 0}
 	}
       }
+
+      #total {
+	border:0;
+	display: flex;
+	font-weight: 700;
+	font-size: .85rem;
+	padding: 8px 12px 0;
+	justify-content: space-between;
+	border-top: var(--dashed);
+      }
+      p {
+	padding: 0;
+	font-size: .75em;
+	border-top: var(--dashed);
+	padding: 8px 12px 0;
+      }
+      button {margin: 0 12px 12px}
     }
   }
-  .total {font-weight: 700;}
-  p {margin: 10px 0 12px; font-size: .78rem}
 
-  .line {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    padding: 8px 0;
-    border-top: 1px solid var(--line);
-    font-size: .86rem;
+  &[open] summary {
+    padding: 12px;
+    font-weight: 700;
+    font-size: .9rem;
+    &::after {content: "▾"}
   }
-  &[open] summary::after {content: "▾"}
 }
 
 #pillBtn {
@@ -240,4 +246,3 @@ details {
   font-size: .8rem;
   line-height: 1;
 }
-
