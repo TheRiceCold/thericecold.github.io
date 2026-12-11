@@ -42,39 +42,40 @@ export const registerScript = async({
   page = '',
   extraScripts = [],
   extraTranslations = [],
+  noTranslations = false,
 } = {}) => {
   const isBlog = page === '' || page === undefined
   return await minify(`
 const TAU = Math.PI * 2;
 const $ = selector => document.querySelector(selector);
 
-(()=>{
-  ${outlineScript}
+${outlineScript}
 
-  const languages = ${loadYaml('./src/i18n/languages.yml')}
-  ${isBlog ?
-    `const translations = ${loadYaml("./src/i18n/translations/global.yml")}`
-    : `${langStoreScript}
-       ${registerTranslations('global')}
-       ${registerTranslations(page)}
-       ${extraTranslations.map(d => registerTranslations(d))}
+const languages = ${loadYaml('./src/i18n/languages.yml')}
 
-       $('#langBtn').onclick = () => {
-	 langStore.next()
-	 drawPageOutline()
-       }
+${isBlog ?
+  `const translations = ${loadYaml("./src/i18n/translations/global.yml")}`
+  : `${langStoreScript}
+     ${registerTranslations('global')}
+     ${noTranslations ? '' : registerTranslations(page)}
+     ${noTranslations ? '' : extraTranslations.map(d => registerTranslations(d)).join('')}
 
-      langStore.init()`}
+     langStore.init()`}
 
-  // Theme Button
-  ${themeStore(isBlog)}
-  $('#themeBtn').onclick = () => {
-    themeStore.next()
-    drawPageOutline()
-  }
-  themeStore.apply()
-})();
+const getTranslation = key => translations[langStore.current][key]
+
+// Theme Button
+${themeStore(isBlog)}
+$('#themeBtn').onclick = () => {themeStore.next(); drawPageOutline()}
+themeStore.apply()
 
 ${memoryReportScript}
+
+${!isBlog ? `$('#langBtn').onclick = () => {
+  langStore.next();
+  drawPageOutline();
+  renderMemoryReport();
+}`  : ''}
+
 ${extraScripts.join('')}`,{toplevel:true,compress:true,mangle:true})
 }

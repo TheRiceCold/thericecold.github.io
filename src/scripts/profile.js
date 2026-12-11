@@ -1,60 +1,4 @@
-const ABOUT = {
-  name: 'ricecold',
-  tagline: [
-    'Software developer',
-    'Your City, UTC+0',
-    'Open to freelance work and collaboration'
-  ],
-  enjoys: [
-    'small tools',
-    'typography',
-    'long walks',
-    'note-taking',
-    'strong coffee',
-    'open source'
-  ],
-  avoids: [
-    'bloated software',
-    'dark patterns',
-    'endless meetings',
-    'unclear requirements',
-    'slow builds'
-  ],
-  goodFit: 'Performance audits, small web tools and prototypes, open source work and technical writing. I work best with a clear goal and room to start small.',
-  notFit: 'Unpaid spec work, projects without a clear owner, shifting scope on tight deadlines, or anything built around heavy tracking and ad tech.',
-  // primary: true shows a skill in bold, false in a lighter style.
-  skills: [
-    { name: 'JavaScript', primary: true },
-    { name: 'TypeScript', primary: true },
-    { name: 'HTML and CSS', primary: true },
-    { name: 'Rust', primary: false },
-    { name: 'Go', primary: false },
-    { name: 'WebAssembly', primary: false },
-    { name: 'Technical writing', primary: true },
-    { name: 'Performance tuning', primary: true },
-  ],
-  links: [
-    {
-      label: 'GitHub',
-      url: 'https://github.com/thericecold',
-      icon: 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14'
-    },
-    { label: 'Email',
-      url: 'mailto:thericecold@proton.me',
-      icon: 'M3 6h18v12H3zM3 7l9 7 9-7' },
-    {
-      label: 'RSS',
-      url: '#blog',
-      icon: 'M5 19h.01M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16'
-    },
-    {
-      label: 'Résumé',
-      url: 'https://example.com/resume.pdf',
-      icon: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6'
-    },
-  ],
-  notes: 'I reply within two business days. When you write, please include the context, the goal and any deadline.',
-  quote: '“Small tools, sharp edges.”',
+const TYPOLOGY = {
   bigFive: {
     code: 'RCOEI',
     sloan: '[R]/C/oei',
@@ -195,8 +139,8 @@ function openProfile() {
       <div id="tabs">
         ${tabs.map(t => `<button id="pillBtn" data-tab="${t.id}">${t.label}</button>`).join('')}
       </div>
-      <div id="panel"/>
-      <p class="muted profile-note">Self-reported types. Chart scores are rough approximations, not test results, and typology systems describe tendencies, not diagnoses.</p>
+      <div id="panel"></div>
+      <p id="muted">Self-reported types. Chart scores are rough approximations, not test results, and typology systems describe tendencies, not diagnoses.</p>
     </div>`
 
   const panel = dialog.querySelector('#panel')
@@ -204,6 +148,8 @@ function openProfile() {
 
   function showTab(id) {
     panel.innerHTML = tabs.find(t => t.id === id).render()
+    for (const button of tabButtons)
+      button.setAttribute('aria-selected', String(button.dataset.tab === id))
   }
 
   dialog.querySelector('#tabs').addEventListener('click', e => {
@@ -221,17 +167,17 @@ function openProfile() {
 }
 
 function renderBigFive() {
-  const { code, sloan, summary, traits } = ABOUT.bigFive
+  const { code, sloan, summary, traits } = TYPOLOGY.bigFive
   const rows = traits.map(i => `
     <div class="trait">
       <dt>${i.trait}</dt>
       <dd><b>${i.score}</b></dd>
-      <dd class="trait-note muted">${i.note}</dd>
+      <dd id="note">${i.note}</dd>
     </div>`).join('')
 
   return `
-    <p class="type-name">${code}</p>
-    <p class="muted">SLOAN code ${sloan}</p>
+    <p id="type">${code}</p>
+    <p id="muted">SLOAN code ${sloan}</p>
     ${renderRadar(traits)}
     <p>${summary}</p>
     <dl class="traits">${rows}</dl>`
@@ -282,26 +228,26 @@ function renderRadar(traits) {
 }
 
 function renderCognitiveFunctions() {
-  const { type, summary, stack } = ABOUT.cognitiveFunctions
+  const { type, summary, stack } = TYPOLOGY.cognitiveFunctions
   const rows = stack.map(i => `
     <div class="stack-row">
-      <div class="stack-title">
+      <div id="title">
         <span><b>${i.code}</b> ${i.name}</span>
-        <span class="muted">${i.role}</span>
+        <span id="muted">${i.role}</span>
       </div>
       <div class="bar"><i style="width:${i.strength}%"></i></div>
       <small>${i.note}</small>
     </div>`).join('')
 
   return `
-    <p class="type-name">${type}</p>
-    <p class="muted">Cognitive functions, strongest first</p>
+    <p id="type">${type}</p>
+    <p id="muted">Cognitive functions, strongest first</p>
     <div class="stack">${rows}</div>
     <p>${summary}</p>`
 }
 
 function renderEnneagram() {
-  const { core, wing, instinct, tritype, facts } = ABOUT.enneagram
+  const { core, wing, instinct, tritype, facts } = TYPOLOGY.enneagram
   const CENTER_X = 150
   const CENTER_Y = 135
   const RADIUS = 105
@@ -334,21 +280,21 @@ function renderEnneagram() {
     return `<g class="enn-node ${kind}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}" dy="0.35em">${type}</text></g>`
   }).join('')
 
-  const rows = facts.map(f => `
+  const rows = facts.map((fact) => `
     <div class="trait">
-      <dt>${f.label}</dt>
-      <dd class="trait-note muted">${f.text}</dd>
-    </div>`).join('')
+      <dt>${fact.label}</dt>
+      <dd id="note">${fact.text}</dd>
+    </div>`).join('');
 
   const label = `${core}w${wing} ${instinct} ${tritype.join('')}`
   return `
-    <p class="type-name">${label}</p>
-    <p class="muted">Type, wing, instinct and tritype</p>
+    <p id="type">${label}</p>
+    <p id="muted">Type, wing, instinct and tritype</p>
     <svg class="enneagram" viewBox="0 0 300 270" role="img">
       <circle class="enn-circle" cx="${CENTER_X}" cy="${CENTER_Y}" r="${RADIUS}"/>
       ${lines}${nodes}
     </svg>
-    <p class="caption muted">Filled: core type. Shaded: wing. Outlined: the rest of the tritype.</p>
+    <p id="muted">Filled: core type. Shaded: wing. Outlined: the rest of the tritype.</p>
     <dl class="traits">${rows}</dl>`
 }
 
@@ -356,15 +302,15 @@ function renderSocionics() {
   const {
     type, fullName, names,
     summary, base, creative, facts
-  } = ABOUT.socionics
+  } = TYPOLOGY.socionics
 
   const functionRows = [
     [base, 'Base'], [creative, 'Creative']
   ].map(([i, role]) => `
     <div class="trait">
       <dt><b>${i.code}</b> ${i.name}</dt>
-      <dd class="muted">${role}</dd>
-      <dd class="trait-note muted">${i.note}</dd>
+      <dd id="muted">${role}</dd>
+      <dd id="note">${i.note}</dd>
     </div>`).join('')
 
   const factRows = facts.map(f => `
@@ -374,8 +320,8 @@ function renderSocionics() {
     </div>`).join('')
 
   return `
-    <p class="type-name">${type}</p>
-    <small>${fullName}, also called ${names}</small>
+    <p id="type">${type}</p>
+    <p id="muted">${fullName}, also called ${names}</p>
     <svg class="pair" viewBox="0 0 300 130" role="img">
       <text id="label" x="90" y="14">Base</text>
       <text id="label" x="210" y="14">Creative</text>
