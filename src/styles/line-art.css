@@ -1,0 +1,12 @@
+main, dialog {
+  svg {
+    display: block;
+    height: auto;
+    fill: none;
+    stroke: var(--txt);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    #solid {fill: var(--txt); stroke: none}
+  }
+}

@@ -1,19 +1,26 @@
 ---
-import '../styles/gallery.css'
-import Layout from '../layouts/Layout.astro'
 import {registerScript} from '../scripts/registerScript'
+import galleryScript from '../scripts/gallery.js?raw'
+import viewerScript from '../scripts/viewer.js?raw'
 
-const script = await registerScript({ page: 'gallery' })
+import '../styles/gallery.css'
+
+import Layout from '../layouts/Layout.astro'
+
+const script = await registerScript({
+  page: 'gallery',
+  extraScripts: [viewerScript, galleryScript]
+})
 ---
 <Layout description="TheRiceCold's gallery" page="gallery">
-  <h1>Gallery</h1>
+  <h1 data-i18n="links-3"/>
   <div id="tabs" role="group">
-    <button id="pillBtn" data-medium="All">All</button>
-    <button id="pillBtn" data-medium="Digital" >Digital</button>
-    <button id="pillBtn" data-medium="Traditional">Traditional</button>
-    <button id="pillBtn" data-medium="Mixed media">Mixed media</button>
+    <template data-i18n-list="tabs">
+      <button id="pillBtn"
+	      data-i18n-item
+	      data-i18n-item-attr="data-medium:{en}" />
+    </template>
   </div>
-  <p class="muted gallery-count"/>
-  <div class="gallery-grid"/>
+  <p id="muted"/> <div id="grid"/>
   <script is:inline set:html={script.code}/>
 </Layout>

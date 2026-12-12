@@ -68,20 +68,8 @@ body {
   }
   h1,h2,h3,h4 {
     font-family: var(--font);
-    font-weight: 700;
     letter-spacing: -0.02em;
   }
-  h1 {
-    font-size: clamp(2rem, 8vw, 3rem);
-    line-height: 1.25;
-    margin: 0 0 0.5em;
-  }
-  h2 {
-    font-size: 1.5rem;
-    line-height: 1.2;
-  }
-  h3 {font-size:1.2rem}
-  h4 {font-size:1.05rem}
 
   /* Page Outline */
   > svg {
@@ -153,7 +141,6 @@ body {
       }
     }
   }
-  ul{padding:0}
 }
 
 #langBtn, details {

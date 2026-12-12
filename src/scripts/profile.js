@@ -1,111 +1,3 @@
-const TYPOLOGY = {
-  bigFive: {
-    code: 'RCOEI',
-    sloan: '[R]/C/oei',
-    summary: 'Reserved and calm, with mild leanings toward organization, directness and curiosity. The scores approximate the SLOAN code and are not a test result.',
-    traits: [
-      {
-	trait: 'Conscientiousness', score: 58,
-	note: 'Mildly organized: structured when it matters, flexible otherwise.' },
-      {
-	trait: 'Extraversion', score: 12,
-	note: 'Strongly reserved: prefers small groups and time alone.'
-      },
-      {
-	trait: 'Agreeableness', score: 42,
-	note: 'Mildly egocentric: direct and independent-minded.'
-      },
-      {
-	trait: 'Neuroticism', score: 25,
-	note: 'Calm: steady under pressure.'
-      },
-      {
-	trait: 'Openness', score: 62,
-	note: 'Mildly inquisitive: curious about ideas, with a practical streak.'
-      },
-    ],
-  },
-  cognitiveFunctions: {
-    type: 'INTP',
-    summary: 'Builds precise internal models (Ti), explores possibilities to test them (Ne), leans on remembered detail and routine (Si), and is least at ease reading group mood under pressure (Fe).',
-    stack: [
-      {
-	code: 'Ti',
-	name: 'Introverted Thinking',
-	role: 'Dominant',
-	strength: 100,
-	note: 'Builds exact, consistent frameworks.'
-      },
-      {
-	code: 'Ne',
-	name: 'Extraverted Intuition',
-	role: 'Auxiliary',
-	strength: 80,
-	note: 'Explores patterns and possibilities.'
-      },
-      {
-	code: 'Si',
-	name: 'Introverted Sensing',
-	role: 'Tertiary',
-	strength: 55,
-	note: 'Recalls detail and favors familiar routines.'
-      },
-      {
-	code: 'Fe',
-	name: 'Extraverted Feeling',
-	role: 'Inferior',
-	strength: 35,
-	note: 'Reads group mood most strained under stress.'
-      },
-    ],
-  },
-  enneagram: {
-    core: 5,
-    wing: 4,
-    instinct: 'sp',
-    tritype: [5, 3, 1],
-    facts: [
-      {
-	label: 'Type 5',
-	text: 'The Investigator: capable, curious and private seeks understanding and conserves energy.'
-      },
-      {
-	label: 'Wing 4',
-	text: 'Adds introspection, individuality and creative depth.'
-      },
-      {
-	label: 'Instinct sp',
-	text: 'Self-preservation: careful with resources, comfort, boundaries and routine.'
-      },
-      {
-	label: 'Tritype 531',
-	text: 'Leads with 5 in the head center, supported by 3 (heart) and 1 (gut).'
-      },
-    ],
-  },
-  socionics: {
-    type: 'ILI',
-    fullName: 'Intuitive-Logical Introvert',
-    names: 'Critic or Mentat',
-    summary: 'Sees how situations are likely to develop (Ni) and tests those ideas against facts and efficiency (Te). Prefers working things out independently and values precision over small talk.',
-    base: {
-      code: 'Ni',
-      name: 'Introverted Intuition',
-      note: 'Sees how situations develop over time.'
-    },
-    creative: {
-      code: 'Te',
-      name: 'Extraverted Logic',
-      note: 'Uses facts and efficiency to act on what it sees.'
-    },
-    facts: [
-      { label: 'Quadra', text: 'Beta' },
-      { label: 'Club', text: 'Researcher' },
-      { label: 'Dual', text: 'SEE' },
-    ],
-  },
-}
-
 $('#infoBtn').onclick = openProfile
 
 function openProfile() {
@@ -160,14 +52,14 @@ function openProfile() {
     if (e.target === dialog) dialog.close()
   })
   dialog.addEventListener('close', () => dialog.remove())
-  
+
   showTab(tabs[0].id)
   document.body.append(dialog)
   dialog.showModal()
 }
 
 function renderBigFive() {
-  const { code, sloan, summary, traits } = TYPOLOGY.bigFive
+  const { code, sloan, summary, traits } = getTranslation('profile').bigFive
   const rows = traits.map(i => `
     <div class="trait">
       <dt>${i.trait}</dt>
@@ -228,7 +120,7 @@ function renderRadar(traits) {
 }
 
 function renderCognitiveFunctions() {
-  const { type, summary, stack } = TYPOLOGY.cognitiveFunctions
+  const { type, summary, stack } = getTranslation('profile').cognitiveFunctions
   const rows = stack.map(i => `
     <div class="stack-row">
       <div id="title">
@@ -247,7 +139,10 @@ function renderCognitiveFunctions() {
 }
 
 function renderEnneagram() {
-  const { core, wing, instinct, tritype, facts } = TYPOLOGY.enneagram
+  const {
+    core, wing, instinct,
+    tritype, facts
+  } = getTranslation('profile').enneagram
   const CENTER_X = 150
   const CENTER_Y = 135
   const RADIUS = 105
@@ -302,7 +197,7 @@ function renderSocionics() {
   const {
     type, fullName, names,
     summary, base, creative, facts
-  } = TYPOLOGY.socionics
+  } = getTranslation('profile').socionics
 
   const functionRows = [
     [base, 'Base'], [creative, 'Creative']

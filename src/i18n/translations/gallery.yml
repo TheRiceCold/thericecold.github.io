@@ -1,0 +1,104 @@
+en:
+  tabs: [All, Digital, Traditional, Mixed media]
+  artworks:
+    - title: Static Bloom
+      year: 2026
+      medium: digital
+      tools: Procreate
+      size: 3000 x 3750 px
+      series: Night studies
+      pattern: circles
+      inspiredBy: Placeholder Name
+      description: >-
+        A study of how a single light source blooms through layers of glass.
+        Soft gradients surround one hard-edged shape so the eye has somewhere to rest.
+      extras:
+        - label: Process sketch
+          pattern: lines
+    - title: Night Market
+      year: 2025
+      medium: digital
+      tools: Krita
+      size: 4000 x 5000 px
+      series: Night studies
+      pattern: grid
+      description: >-
+        Stalls, signs and strangers reduced to a grid of lit windows.
+        The palette is limited to two hues so the composition still reads from across a room.
+    - title: Harbor Study
+      year: 2025
+      medium: traditional
+      tools: Watercolor on paper
+      size: 30 x 40 cm
+      series: Plein air
+      pattern: waves
+      description: >-
+        Painted on site over one grey morning.
+        The water was kept loose and fast,
+        with a few hard edges left on the boats.
+      extras:
+        - label: Pencil sketch
+          pattern: grid
+    - title: Quiet Fern
+      year: 2024
+      medium: traditional
+      tools: Ink and pen
+      size: 21 x 29 cm
+      series: Plein air
+      pattern: lines
+      description: >-
+        A slow line drawing of a single frond,
+        built from hundreds of short strokes. Nothing was erased.
+    - title: Signal Garden
+      year: 2024
+      medium: mixed media
+      tools: Gouache and digital collage
+      size: 40 x 50 cm
+      series: Hybrid works
+      pattern: sun
+      inspiredBy: Placeholder Name
+      description: >-
+        Gouache shapes scanned, cut apart and rebuilt digitally.
+        The warm center is the only part left untouched.
+      extras:
+        - label: Gouache layer
+          pattern: circles
+    - title: Paper Moon
+      year: 2023
+      medium: traditional
+      tools: Gouache
+      size: 24 x 32 cm
+      series: Paper works
+      pattern: sun
+      description: >-
+        A small night scene on heavy paper,
+        painted in flat layers with a restrained palette.
+    - title: Glitch Koi
+      year: 2023
+      medium: digital
+      tools: Procreate
+      size: 3000 x 3000 cm
+      series: Night studies
+      pattern: waves
+      description: >-
+        A koi drawn as a stack of offset layers, as if the file were slipping.
+        Motion comes from the offsets rather than from blur
+      extras:
+        - label: Layer study
+          pattern: lines
+    - title: Lantern Walk
+      year: 2022
+      medium: mixed media
+      tools: Ink with digital color
+      size: 30 x 42 cm
+      series: Hybrid works
+      pattern: circles
+      description: >-
+        Ink linework scanned at high resolution and colored digitally.
+        The lantern glow is the only saturated color in the piece.
+
+es:
+  tabs: [Todos, Digital, Tradicional, Mixed media]
+jp:
+
+de:
