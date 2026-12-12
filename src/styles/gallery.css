@@ -1,18 +1,54 @@
+@import "dialog.css";
+@import "viewer.css";
+@import "line-art.css";
+
+#grid, dialog {
+  #thumb {
+    aspect-ratio: 4 / 5;
+    svg {stroke-width: 1.5}
+  }
+}
+
 #gallery {
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .gallery-count {
-    margin: 12px 0 14px;
-    font-size: 0.8rem;
-  }
-
-  .gallery-grid {
+  > p {margin: 12px 0 14px; font-size: .8rem}
+  #grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 18px 14px;
+    button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      span:last-child {
+	display: block;
+	padding-top: 8px;
+	b {display: block; font-size: .9rem}
+	small {
+	  display: block;
+	  font-size: .75rem;
+	  text-transform: capitalize;
+	}
+      }
+    }
+  }
+}
+
+dialog {
+  width: min(1120px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  > div button {width: 64px}
+
+  figure > div {
+    width: min(100%, 340px);
+    aspect-ratio: 4 / 5;
+  }
+
+  aside div {
+    aspect-ratio: 16 / 9;
+    margin: 14px 0;
+    overflow: hidden;
+    border: var(--border);
+    border-radius: 12px;
+    background: var(--bg);
   }
 }

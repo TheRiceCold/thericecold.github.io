@@ -1,6 +1,13 @@
+@import 'row.css';
+
 #home {
   --ink: linear-gradient(var(--line), var(--line));
-  h1 {margin:8px 0 0}
+  h1 {
+    margin:8px 0 0;
+    line-height: 1.25;
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+  h2 {line-height: 1.2;margin: 1.8em 0 0.5em}
   mark {
     background: var(--txt);
     color: var(--bg);

@@ -1,31 +1,27 @@
 ---
-import '../styles/projects.css'
-import Layout from '../layouts/Layout.astro'
 import {registerScript} from '../scripts/registerScript'
+import projectsScript from '../scripts/projects.js?raw'
+import viewerScript from '../scripts/viewer.js?raw'
 
-const script = await registerScript({ page: 'projects' })
-const categories = ['feature', 'config', 'package', 'old', 'simple']
+import '../styles/projects.css'
+
+import Layout from '../layouts/Layout.astro'
+
+const script = await registerScript({
+  page: 'projects',
+  extraScripts: [viewerScript, projectsScript]
+})
 ---
-<Layout description="TheRiceCold's projects" page="projects">
-  <h2 data-i18n="page"/><br/>
-  <p data-i18n="description"/><hr/>
 
-  {categories.map(c => (
-    <>
-      <h3 data-i18n={c+".label"}/>
-      <article>
-        <template data-i18n-list={c+".list"}>
-	  <div>
-	    <b data-i18n-item="name"/>
-	    <p data-i18n-item="desc"/>
-	    <span>
-	      <template data-i18n-sublist="tags">
-	        <small data-i18n-item/>
-	      </template>
-	    </span>
-	  </div>
-	</template>
-      </article>
-    </>
-  ))} <script is:inline set:html={script.code}></script>
+<Layout description="TheRiceCold's projects" page="projects">
+  <h1 data-i18n="links-1"/>
+  <div id="tabs" role="group">
+    <template data-i18n-list="tabs">
+      <button id="pillBtn"
+	      data-i18n-item
+	      data-i18n-item-attr="data-filter:{en}" />
+    </template>
+  </div>
+  <p id="muted"/> <div id="grid"/>
+  <script is:inline set:html={script.code}/>
 </Layout>

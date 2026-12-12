@@ -1,4 +1,6 @@
+@import "../trait.css";
 @import "../dialog.css";
+@import "../stack-row.css";
 
 dialog {
   p {margin: 0 0 10px; font-size: .85rem}
@@ -50,20 +52,6 @@ dialog {
     .pair-code {fill: var(--txt); font: 700 26px var(--font)}
     .pair-code-base {fill: var(--bg)}
   }
-
-  .traits {
-    margin: 14px 0 0;
-    .trait {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2px 12px;
-      padding: 8px 0;
-      border-top: var(--dashed);
-      font-size: .85rem;
-      dd {margin: 0}
-      #note {grid-column: 1/-1; font-size: .78rem;color: var(--muted)}
-    }
-  }
 }
 
 /* Big Five: the radar chart. */
@@ -94,30 +82,7 @@ dialog {
   .radar-dot {fill: var(--txt)}
 }
 
-/* Cognitive functions: one bar per function. */
-.stack-row {
-  padding: 8px 0;
-  border-top: var(--dashed);
-  font-size: .85rem;
-  #title {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .bar {
-    height: 10px;
-    margin: 6px 0 4px;
-    border-radius: 99px;
-    background: var(--panel);
-    i {
-      display: block;
-      height: 100%;
-      border-radius: 99px;
-      background: var(--txt);
-    }
-  }
-  small {display: block; font-size: .78rem}
-}
+
 
 /* Enneagram: the figure with the core type, wing and tritype marked. */
 .enneagram {

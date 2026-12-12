@@ -1,252 +1,250 @@
 en:
   page: My Projects
   category: Categories
-  shortcuts: [Featured, Configurations, Simple projects, Archived]
-  description: My collection of software development projects that I worked, enjoyed and find useful to create and contribute. 
-  feature:
-    label: ✨ Featured
-    list:
-      - name: Likhâ
-        link: https://github.com/thericecold/likha
-        desc: A high-performance commandline text editor written from scratch.
-        tags: [c++, terminal]
-      - name: Larô Engine
-        link: https://github.com/thericecold/laro
-        desc: A lightweight game engine.
-        tags: [c++, graphics, physics]
-      - name: Astíg
-        link: https://github.com/thericecold/thericecold.github.io
-        desc: A template for multilingual personal websites.
-        tags: [javascript, astro, template]
-
-  config:
-    label: ⚙️ Configurations
-    list:
-      - name: dots
-        link: https://github.com/thericecold/dots
-        desc: Personalized riced NixOS configuration.
-        tags: [nixos, hyprland, unixporn]
-      - name: Kaivim
-        link: https://github.com/thericecold/kaivim
-        desc: Personal standalone neovim Nix package configured using NVF.
-        tags: [neovim, nix, lua]
-      - name: Zmacs
-        link: https://github.com/elarrozfrio/zmacs
-        desc: Emacs setup with Smartly utilize Meow Modal Editing and Zettelkasten.
-        tags: [elisp, nix]
-  package:
-    label: 📦 Package
-    list:
-      - name: fzf-lua-projectile
-        link: https://github.com/thericecold/fzf-lua-projectile
-        desc: A neovim plugin for searching git projects using fzf-lua.
-        tags: [neovim, lua, fzf]
-      - name: tinyMd
-        link: https://github.com/thericecold/tinyMd
-        desc: A small js script for converting markdown to html.
-        tags: [javascript, package]
-
-  old:
-    label: 🕸️ Archived / Old
-    list:
-      - name: Kaizen
-        link: https://github.com/thericecold/kaizen
-        desc: A GJS/Ags written desktop environment for Hyprland Linux.
-        tags: [typescript, gtk, hyprland]
-
-      - name: Platform for Professionals
-        link: https://github.com/thericecold/online-platform-for-professionals
-        desc: An old project to finish my fullstack web bootcamp.
-        tags: [nextjs, reactjs]
-
-  simple:
-    label: 👌 Simple
-    list:
-      - name: Lagumbuhay
-        link: https://github.com/thericecold/lagumbuhay
-        desc: A resume template written in Typst.
-        tags: [typst, template, document]
-
+  tabs: [All, Library, Web App, Tool]
+  projects:
+    - name: Tinygraph
+      year: 2026
+      type: library
+      status: Stable
+      stack: [JavaScript, Canvas]
+      url: https://github.com
+      summary: Force-directed graph renderer in a few hundred lines of typed-array JavaScript.
+      description: >-
+        Draws and animates graphs on a single canvas.
+        All state lives in flat typed arrays
+        and the simulation sleeps as soon as the layout settles,
+        so an idle graph costs nothing.
+      features: [
+        'Drag nodes, pan, and pinch or scroll to zoom',
+        Layout sleeps once it settles,
+        'Colors come from CSS variables, so it follows the page theme',
+        No dependencies,
+      ]
+      algorithms:
+        - name: Force-directed layout
+          complexity: O(n²) per step
+          note: >-
+            Every node repels every other node and links pull like springs.
+            The forces fade as the graph cools.
+        - name: Hit testing
+          complexity: O(n)
+          note: >-
+            A linear scan finds the node under the pointer,
+            which is fine up to a few hundred nodes.
+      memory:
+        at: 500 nodes
+        rows:
+          - label: Node arrays
+            bytes: 9000
+            note: Four Float32Arrays plus two small flag arrays
+          - label: Edge list
+            bytes: 4000
+            note: One flat array of node index pairs
+          - label: Canvas pixels
+            bytes: 1296000
+            note: 540 x 600 px at 2x, 4 bytes per pixel
+      screens:
+        - label: Overview
+          layout: graph
+        - label: Node selected
+          layout: graph
+        - label: Settings
+          layout: list
+    - name: Notefield
+      year: 2025
+      type: web app
+      status: Beta
+      stack: [TypeScript, IndexedDB]
+      url: https://github.com
+      summary: Offline-first notes with backlinks and a map of how they connect
+      description: >-
+        A notes app that works without a connection and syncs when it comes back.
+        Every note can link to others,
+        and the app keeps a live index of backlinks.
+      features: [
+        Works offline and syncs when back online',
+        Backlinks and a graph of connections',
+        Autosave on every pause in typing',
+        Export everything as Markdown',
+      ]
+      algorithms:
+        - name: Backlink index
+          complexity: O(1) lookup
+          note: >-
+            A map from each note to the notes that link to it,
+            updated whenever a note is saved.
+        - name: Debounced autosave
+          complexity: O(1) per keystroke
+          note: Writes are batched so typing never waits on storage.
+      memory:
+        at: 2,000 notes
+        rows:
+          - label: Note index
+            bytes: 640000
+            note: Titles, ids and backlink lists
+          - label: Open note
+            bytes: 48000
+            note: Text, undo history and the editor view
+          - label: Rendered view
+            bytes: 900000
+            note: DOM for the visible part of the list
+      screens:
+        - label: Note list
+          layout: list
+        - label: Editor
+          layout: editor
+        - label: Backlinks
+          layout: window
+    - name: Pocket
+      year: 2024
+      type: tool
+      status: Active
+      stack: [Go]
+      url: https://github.com
+      summary: Single-binary command line tool for quick notes.
+      description: >-
+        Captures and finds notes from the terminal.
+        Notes are plain Markdown files,
+        so they stay readable and portable,
+        and search stays fast with thousands of notes.
+      features: [
+        One static binary with no runtime to install,
+        Notes stored as plain Markdown files,
+        Fuzzy search across thousands of notes,
+        Works fully offline,
+      ]
+      algorithms:
+        - name: Inverted index
+          complexity: O(k) per query
+          note: >-
+            Maps each word to the notes that contain it,
+            so a search touches only matching notes.
+        - name: Fuzzy matching
+          complexity: O(m x n)
+          note: >-
+            Scores candidates by edit distance,
+            limited to the titles that passed the index.
+      memory:
+        at: 10,000 notes
+        rows:
+          - label: Search index
+            bytes: 1800000
+            note: Word to note-id lists
+          - label: Title cache
+            bytes: 420000
+            note: Kept for instant fuzzy search
+          - label: Go runtime
+            bytes: 6200000
+            note: Garbage collector and goroutine stacks
+      screens:
+        - label: Quick capture
+          layout: terminal
+        - label: Search results
+          layout: terminal
+        - label: Note list
+          layout: list
+    - name: Mdlite
+      year: 2023
+      type: library
+      status: Stable
+      stack: [Rust, WebAssembly]
+      url: https://github.com
+      summary: Streaming Markdown to HTML converter with a tiny footprint.
+      description: >-
+        Converts Markdown to HTML in a single pass and can start emitting output before the whole document has arrived.
+        The WebAssembly build is small enough to inline in a page.
+      features: [
+        Streaming input and output,
+        'Headings, lists, code fences, links and emphasis',
+        Escapes HTML by default,
+        About 12 KB as WebAssembly
+      ]
+      algorithms:
+        - name: Single-pass block parser
+          complexity: O(n)
+          note: Each line is classified once and handled by a small state machine.
+        - name: Inline tokenizer
+          complexity: O(n)
+          note: Scans for emphasis and link markers without backtracking.
+      memory:
+        at: a 1 MB document
+        rows:
+          - label: Input window
+            bytes: 65536
+            note: One 64 KB chunk at a time
+          - label: Output buffer
+            bytes: 1300000
+            note: HTML comes out about 30 percent larger than the Markdown
+          - label: Parser state
+            bytes: 4096
+            note: A small stack of open blocks
+      screens:
+        - label: Playground
+          layout: editor
+        - label: Benchmark
+          layout: chart
+    - name: Pulse Monitor
+      year: 2022
+      type: tool
+      status: Stable
+      stack: [Go, SVG]
+      url: https://github.com
+      summary: Lightweight metrics dashboard for small servers.
+      description: >-
+        Collects a handful of server metrics and draws them as live charts.
+        Memory use is fixed from the start,
+        so the dashboard can run on the smallest machines.
+      features: [
+        Live charts with a 24-hour window,
+        Alert rules written in a plain text file,
+        Stays under 20 MB of resident memory
+      ]
+      algorithms:
+        - name: Ring buffer
+          complexity: O(1) per sample
+          note: >-
+            A fixed-size buffer overwrites the oldest samples,
+            so memory never grows.
+        - name: Downsampling (LTTB)
+          complexity: O(n)
+          note: >-
+            Reduces thousands of samples to a few hundred points
+            while keeping the shape of the line.
+      memory:
+        at: 50 metrics over 24 hours
+        rows:
+          - label: Sample buffers
+            bytes: 4800000
+            note: 50 ring buffers of 86,400 samples
+          - label: Chart points
+            bytes: 120000
+            note: Downsampled points for the visible charts
+          - label: Process overhead
+            bytes: 14000000
+            note: Runtime and the HTTP server
+      screens:
+        - label: Dashboard
+          layout: chart
+        - label: Alert rules
+          layout: editor
+        - label: Metric detail
+          layout: window
 
 es:
   page: Mis Proyectos
   category: Categorías
   shortcuts: [Descados, Configuración, Sencillos, Archivados]
-  feature:
-    label: Proyectos destacados
-    list:
-      - name: Likhâ
-        link: https://github.com/thericecold/likha
-        desc: Un editor de texto de línea de comandos de alto rendimiento escrito desde cero.
-        tags: [c++, terminal]
-      - name: Larô Engine
-        link: https://github.com/thericecold/laro
-        desc: Un game engine ligero.
-        tags: [c++, gráficos, física]
-      - name: Astíg
-        link: https://github.com/thericecold/thericecold.github.io
-        desc: Plantilla multilingüe para sitio web personal
-        tags: [javascript, astro, plantilla]
-
-  config:
-    label: Configuración
-    list:
-      - name: dots
-        link: https://github.com/thericecold/dots
-        desc: Configuración personalizada de NixOS.
-        tags: [nixos, hyprland, unixporn]
-      - name: Kaivim
-        link: https://github.com/thericecold/kaivim
-        desc: Paquete Nix independiente y personalizado para neovim configurado con NVF.
-        tags: [neovim, nix, lua]
-      - name: Kimacs
-        link: https://github.com/thericecold/kimacs
-        desc: Paquete Nix independiente personal para la configuración de Emacs.
-        tags: [elisp, emacs, nix]
-
-  simple:
-    label: Proyectos Sencillos
-    list:
-      - name: Lagumbuhay
-        link: https://github.com/thericecold/lagumbuhay
-        desc: Plantilla de currículum escrita en Typst.
-        tags: [typst, plantilla, documento]
-      - name: fzf-lua-projectile
-        link: https://github.com/thericecold/fzf-lua-projectile
-        desc: Un complemento de neovim para buscar proyectos git utilizando fzf-lua.
-        tags: [neovim, lua, fzf]
-
-  archive:
-    label: Proyectos Archivados
-    list:
-      - name: Kaizen
-        link: https://github.com/thericecold/kaizen
-        desc: Un entorno de escritorio escrito en GJS/Ags para Hyprland Linux.
-        tags: [typescript, gtk, hyprland]
-
-      - name: Plataforma para Profesionales
-        link: https://github.com/thericecold/online-platform-for-professionals
-        desc: Un proyecto antiguo para mi bootcamp de desarrollo web completo.
-        tags: [nextjs, reactjs]
+  projects:
 
 ja:
   page: 私のプロジェクト
   category: カテゴリ
   shortcuts: [注目, カスタマイズされた, シンプル, アーカイブ]
-  feature:
-    label: 注目のプロジェクト
-    list:
-      - name: Likhâ
-        link: https://github.com/thericecold/likha
-        desc: ゼロから書き上げられた高性能なコマンドラインテキストエディタ。
-        tags: [c++, terminal]
-      - name: Larô Engine
-        link: https://github.com/thericecold/laro
-        desc: 軽量ゲームエンジン。
-        tags: [c++, 図形, 物理学]
-      - name: Astíg
-        link: https://github.com/thericecold/thericecold.github.io
-        desc: 多言語対応の個人用ウェブサイトテンプレート。
-        tags: [javascript, astro, テンプレート]
-
-  config:
-    label: 設定
-    list:
-      - name: dots
-        link: https://github.com/thericecold/dots
-        desc: 私のカスタム NixOS 設定。
-        tags: [nixos, hyprland, unixporn]
-      - name: Kaivim
-        link: https://github.com/thericecold/kaivim
-        desc: NVFを使用して構成および構築された独立したNix Neovimパッケージ。
-        tags: [neovim, nix, lua]
-      - name: Kimacs
-        link: https://github.com/thericecold/kimacs
-        desc: カスタマイズされたEmacs専用Nixパッケージ。
-        tags: [elisp, emacs, nix]
-
-  simple:
-    label: 簡易プロジェクト
-    list:
-      - name: Lagumbuhay
-        link: https://github.com/thericecold/lagumbuhay
-        desc: Typstで作成された履歴書テンプレート。
-        tags: [typst, テンプレート, 文書]
-      - name: fzf-lua-projectile
-        link: https://github.com/thericecold/fzf-lua-projectile
-        desc: fzf-lua を使用して Git プロジェクトを検索するための Neovim プラグイン。
-        tags: [neovim, lua, fzf]
-
-  archive:
-    label: アーカイブ済みプロジェクト
-    list:
-      - name: 改善
-        link: https://github.com/thericecold/kaizen
-        desc: Hyprland Linux 向けの GJS/Ags ベースのデスクトップ環境。
-        tags: [typescript, gtk, hyprland]
-
-      - name: プロフェッショナル向けプラットフォーム
-        link: https://github.com/thericecold/online-platform-for-professionals
-        desc: フルスタックWeb開発ブートキャンプを修了するための古いプロジェクト。
-        tags: [nextjs, reactjs]
+  projects:
 
 de:
   page: Mich projekten
   category: Kategorie
   shortcuts: [vorgestellt, Konfigurationen, einfache Projekte, archiviert]
-  feature:
-    label: vorgestellte Projekte
-    list:
-      - name: Likhâ
-        link: https://github.com/thericecold/likha
-        desc: Ein von Grund auf neu entwickelter, leistungsstarker Texteditor für die Kommandozeile.
-        tags: [c++, terminal]
-      - name: Larô Engine
-        link: https://github.com/thericecold/laro
-        desc: Eine leichtgewichtige Spiel-Engine.
-        tags: [c++, Grafiken, Physik]
-      - name: Astíg
-        link: https://github.com/thericecold/thericecold.github.io
-        desc: Ein Template für mehrsprachige persönliche Websites.
-        tags: [javascript, astro, Vorlage]
-
-  config:
-    label: Konfiguration
-    list:
-      - name: dots
-        link: https://github.com/thericecold/dots
-        desc: Personalisierte NixOS-Konfiguration.
-        tags: [nixos, hyprland, unixporn]
-      - name: Kaivim
-        link: https://github.com/thericecold/kaivim
-        desc: Ein eigenständiges, mit NVF erstelltes Neovim-Paket.
-        tags: [neovim, nix, lua]
-      - name: Kimacs
-        link: https://github.com/thericecold/kimacs
-        desc: Ein eigenständiges, angepasstes Emacs-Nix-Paket.
-        tags: [elisp, emacs, nix]
-
-  simple:
-    label: Einfache Projekte
-    list:
-      - name: Lagumbuhay
-        link: https://github.com/thericecold/lagumbuhay
-        desc: Eine in Typst geschriebene Lebenslaufvorlage.
-        tags: [typst, Vorlage, Dokument]
-      - name: fzf-lua-projectile
-        link: https://github.com/thericecold/fzf-lua-projectile
-        desc: Ein Neovim-Plugin zum Durchsuchen von Git-Projekten mit fzf-lua.
-        tags: [neovim, lua, fzf]
-
-  archive:
-    label: Archivierte Projekte
-    list:
-      - name: Kaizen
-        link: https://github.com/thericecold/kaizen
-        desc: Eine von GJS/Ags geschriebene Desktop-Umgebung für Hyprland Linux.
-        tags: [typescript, gtk, hyprland]
-
-      - name: Plattform für Fachleute
-        link: https://github.com/thericecold/online-platform-for-professionals
-        desc: Ein altes Projekt, um mein Fullstack-Web-Bootcamp abzuschließen.
-        tags: [nextjs, reactjs]
+  projects:

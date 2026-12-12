@@ -1,0 +1,131 @@
+#grid, dialog {
+  button {
+    border: 0;
+    padding: 0;
+    background: 0;
+    font: inherit;
+    color: inherit;
+    #thumb {
+      display: block;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 2px solid var(--line);
+      svg, img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    &:hover #thumb,
+    &:focus-visible #thumb {border-color: var(--txt)}
+  }
+}
+
+dialog {
+  width: min(1120px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  > div {
+    display: grid;
+    gap: 16px;
+    padding: 16px;
+    grid-template-areas: "stage" "thumbs" "panel";
+
+    > div {
+      grid-area: thumbs;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      button {
+        small {
+          display: block;
+          margin-top: 4px;
+          font-size: .65rem;
+          line-height: 1.3;
+        }
+        &[aria-pressed="true"] span {
+          border-color: var(--txt) !important;
+        }
+      }
+    }
+
+    figure {
+      grid-area: stage;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 0;
+      margin: 0;
+      > div {
+        padding: 12px;
+        border: var(--border);
+        border-radius: 12px;
+        background: var(--panel);
+        svg, img {object-fit: contain}
+      }
+      figcaption {font-size: .8rem}
+    }
+
+    aside {
+      grid-area: panel;
+      min-height: 0;
+      padding: 20px;
+      border: var(--border);
+      border-radius: 16px;
+      background: var(--panel);
+      p:first-child {
+        margin: 0;
+        font-size: .7rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      p {margin: 0 0 10px; font-size: .85rem}
+      h2 {margin: 4px 0 6px; font-size: 1.5rem}
+      h3 {margin: 18px 0 6px; font-size: 1rem}
+      svg, img {object-fit: cover}
+    }
+
+    figure, aside {
+      svg, img {
+      	display: block;
+	width: 100%;
+	height: 100%;
+      }
+    }
+  }
+}
+
+@media (min-width: 860px) {
+  dialog {
+    overflow: hidden;
+    > div {
+      height: 100%;
+      grid-template-columns: 96px minmax(0, 1fr) 340px;
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-areas: "thumbs stage panel";
+      &.single {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        grid-template-areas: "stage panel";
+      }
+    }
+
+    aside {overflow-y: auto}
+
+    #thumbs {
+      flex-direction: column;
+      overflow-x: visible;
+      overflow-y: auto;
+    }
+
+    figure > div {
+      width: auto;
+      height: min(460px, calc(100% - 34px));
+    }
+
+    aside {overflow-y: auto}
+  }
+}
