@@ -1,0 +1,15 @@
+<svg viewBox="0 0 40 40"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+  <rect x="3.5" y="5" width="27" height="30" rx="3.5"/>
+
+  <circle cx="10" cy="12" r="1.5"/>
+  <path d="M7.5 27C11 20 14 21 17 25C19 28 22 27 26 19"/>
+  <path d="M9 30H24"/>
+
+  <path d="M27 25L34.5 9.5L37 12L29.5 27.5L26 29Z"/>
+  <path d="M32.5 13.5L35 16"/>
+  <path d="M26 29L25 32L29.5 27.5"/>
+</svg>

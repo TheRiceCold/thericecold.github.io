@@ -2,6 +2,7 @@
 import {registerScript} from '../scripts/registerScript'
 import profileScript from '../scripts/profile.js?raw'
 import orbitScript from '../scripts/orbit.js?raw'
+import svgImporter from '../scripts/svgImporter.js?raw'
 
 import '../styles/about/main.css'
 
@@ -14,7 +15,7 @@ import Profile from '../components/Profile.astro'
 const script = await registerScript({
   page:'about',
   extraTranslations: ['profile'],
-  extraScripts: [profileScript, orbitScript]
+  extraScripts: [profileScript, orbitScript, svgImporter]
 })
 ---
 <Layout page="about" description="About TheRiceCold">
@@ -31,51 +32,22 @@ const script = await registerScript({
       </template>
     </dl>
   </header> <hr/>
+
   <div id="skills">
-    <div>
+    <template data-i18n-list="skills">
       <div>
-	<h3>Software Engineering</h3>
-	<p id="muted">
-	  I design and build reliable, maintainable software systems end to end.
-	</p>
+	<div>
+	  <svg viewBox="0 0 40 40"
+	       stroke-width="1.6"
+	       stroke-linecap="round"
+	       stroke-linejoin="round"
+	       data-i18n-item-attr="data-svg:icon" />
+  	  <h3 data-i18n-item="label"/>
+	</div>
+	<p id="muted" data-i18n-item="description"/>
       </div>
-    </div>
-
-    <div>
-      <div>
-	<h3>Web and Mobile Development</h3>
-	<p id="muted">I build responsive websites and mobile apps that feel fast on every device.</p>
-      </div>
-    </div>
-
-    <div>
-      <div>
-	<h3>Programming</h3>
-	<p id="muted">I write clean, efficient code in a variety of languages and paradigms.</p>
-      </div>
-    </div>
-
-    <div>
-      <div>
-	<h3>Illustration</h3>
-	<p id="muted">I love illustrating in diverse styles with a variety of techniques.</p>
-      </div>
-    </div>
-
-    <div>
-      <div>
-	<h3>Concept Art</h3>
-	<p id="muted">I create unique character designs and backgrounds in many different styles.</p>
-      </div>
-    </div>
-
-    <div>
-      <div>
-	<h3>Concept Development</h3>
-	<p id="muted">I design and animate commercial logos, posters, ads and more.</p>
-      </div>
-    </div>
-  </div><hr/>
+    </template>
+  </div> <hr/>
 
   <div id="fit">
     <h3 class="fit-yes-title">✓ Good fit</h3>
