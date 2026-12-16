@@ -1,62 +1,14 @@
 en:
   page: My Projects
   category: Categories
-  tabs: [All, Library, Web App, Tool]
+  tabs: [All, Desktop shell, Game, Web, Tool, Library]
   projects:
-    - name: Tinygraph
+    - name: GT Shell
       year: 2026
-      type: library
-      status: Stable
-      stack: [JavaScript, Canvas]
-      url: https://github.com
-      summary: Force-directed graph renderer in a few hundred lines of typed-array JavaScript.
-      description: >-
-        Draws and animates graphs on a single canvas.
-        All state lives in flat typed arrays
-        and the simulation sleeps as soon as the layout settles,
-        so an idle graph costs nothing.
-      features: [
-        'Drag nodes, pan, and pinch or scroll to zoom',
-        Layout sleeps once it settles,
-        'Colors come from CSS variables, so it follows the page theme',
-        No dependencies,
-      ]
-      algorithms:
-        - name: Force-directed layout
-          complexity: O(n²) per step
-          note: >-
-            Every node repels every other node and links pull like springs.
-            The forces fade as the graph cools.
-        - name: Hit testing
-          complexity: O(n)
-          note: >-
-            A linear scan finds the node under the pointer,
-            which is fine up to a few hundred nodes.
-      memory:
-        at: 500 nodes
-        rows:
-          - label: Node arrays
-            bytes: 9000
-            note: Four Float32Arrays plus two small flag arrays
-          - label: Edge list
-            bytes: 4000
-            note: One flat array of node index pairs
-          - label: Canvas pixels
-            bytes: 1296000
-            note: 540 x 600 px at 2x, 4 bytes per pixel
-      screens:
-        - label: Overview
-          layout: graph
-        - label: Node selected
-          layout: graph
-        - label: Settings
-          layout: list
-    - name: Notefield
-      year: 2025
-      type: web app
+      type: desktop shell
       status: Beta
-      stack: [TypeScript, IndexedDB]
-      url: https://github.com
+      stack: [C++, Wayland]
+      url: https://github.com/thericecold/gt-shell
       summary: Offline-first notes with backlinks and a map of how they connect
       description: >-
         A notes app that works without a connection and syncs when it comes back.
@@ -96,13 +48,13 @@ en:
           layout: editor
         - label: Backlinks
           layout: window
-    - name: Pocket
-      year: 2024
+    - name: Basa Browser
+      year: 2026
       type: tool
       status: Active
-      stack: [Go]
+      stack: [C++]
       url: https://github.com
-      summary: Single-binary command line tool for quick notes.
+      summary: A Linux-based remote browser management system.
       description: >-
         Captures and finds notes from the terminal.
         Notes are plain Markdown files,
@@ -144,13 +96,13 @@ en:
           layout: terminal
         - label: Note list
           layout: list
-    - name: Mdlite
-      year: 2023
-      type: library
+    - name: Makanin
+      year: 2025
+      type: web
       status: Stable
-      stack: [Rust, WebAssembly]
-      url: https://github.com
-      summary: Streaming Markdown to HTML converter with a tiny footprint.
+      stack: [Astro, JavaScript, CSS, Org]
+      url: https://github.com/TheRiceCold/Makanin
+      summary: Ultra lightweight and blazingly fast multilingual website.
       description: >-
         Converts Markdown to HTML in a single pass and can start emitting output before the whole document has arrived.
         The WebAssembly build is small enough to inline in a page.
@@ -184,13 +136,13 @@ en:
           layout: editor
         - label: Benchmark
           layout: chart
-    - name: Pulse Monitor
-      year: 2022
-      type: tool
-      status: Stable
-      stack: [Go, SVG]
-      url: https://github.com
-      summary: Lightweight metrics dashboard for small servers.
+    - name: Kaizen
+      year: 2023
+      type: desktop shell
+      status: Archive
+      stack: [TypeScript, Sass, Nix]
+      url: https://github.com/thericecold/kaizen
+      summary: A Hyprland Shell developed to improve daily workflow and productivity with an intuitive minimal design.
       description: >-
         Collects a handful of server metrics and draws them as live charts.
         Memory use is fixed from the start,
