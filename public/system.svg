@@ -1,0 +1,16 @@
+<svg viewBox="0 0 40 40"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+  <path d="M20 11V15M20 25V29M11 20H15M25 20H29"/>
+
+  <rect x="16" y="3" width="8" height="8" rx="2"/>
+  <rect x="3" y="16" width="8" height="8" rx="2"/>
+  <rect x="29" y="16" width="8" height="8" rx="2"/>
+  <rect x="16" y="29" width="8" height="8" rx="2"/>
+
+  <rect x="15" y="15" width="10" height="10" rx="2.5"/>
+  <path d="M18 18H22V22H18Z"/>
+  <path d="M18 20H22"/>
+</svg>

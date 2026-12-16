@@ -9,17 +9,19 @@ en:
       data: '+639701498672'
     - label: Country
       data: Philippines
-  summary:
-    - >-
-      To put it bluntly, my aspiration to work in the field of
-      <b id="term">software development</b> stems from the urge to
-      make use both of my <b>creative</b> gifts and my
-      <b>problem-solving</b> skills.
-    - >-
-      I mainly have my eye on the field of
-      <b id="term">game development</b>.
-      However, I should note that I also hold some experience in
-      <b id="term">full-stack development</b>.
+  skills:
+    - label: Software Engineering
+      icon: system
+      description: >-
+        I design and build reliable, maintainable software systems end to end.
+    - label: Programming
+      icon: code
+      description: >-
+        I write clean, efficient code in a variety of languages and paradigms.
+    - label: Illustration
+      icon: illustration
+      description: >-
+        I love illustrating in diverse styles with a variety of techniques.
 
 es:
   page: Sobre mí
@@ -37,8 +39,6 @@ ja:
   page: について
   visit: 訪問
   profession: プログラマー | 芸術家 | ライタ
-  summary: >-
-    私は大学でアートとゲーム開発を学び、フルスタックWeb開発ブートキャンプを修了しました。私は英語とタガログ語を流暢に話します。また、B1レベルのスペイン語も多少理解できます。ソフトウェア開発は、私の創造的な才能と問題解決能力を融合できる職業です。
 
 de:
   page: über

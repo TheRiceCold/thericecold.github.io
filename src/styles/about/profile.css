@@ -3,15 +3,16 @@
 @import "../stack-row.css";
 
 dialog {
+  h2 {font-size: 1.5em}
   p {margin: 0 0 10px; font-size: .85rem}
 
   #type {
     margin-bottom: 2px;
-    font-size: 1.15rem;
+    font-size: 1.15em;
     font-weight: 700;
   }
 
-  svg.enneagram + p {text-align: center; font-size: .75rem}
+  svg.enneagram + p {text-align: center; font-size: .75em}
 
   /* One pill per typology system; the selected one is filled. */
   #tabs {
@@ -60,12 +61,8 @@ dialog {
   width: 100%;
   height: auto;
   margin-top: 8px;
-  text {
-    fill: var(--muted);
-    font: 11px var(--font);
-  }
-  .radar-ring,
-  .radar-axis {
+  text {fill: var(--muted); font: 11px var(--font)}
+  .radar-ring, .radar-axis {
     fill: none;
     stroke: var(--line);
     stroke-dasharray: 4 4;
@@ -99,10 +96,7 @@ dialog {
   stroke-dasharray: 4 4;
 }
 
-.enn-line {
-  stroke: var(--line);
-  stroke-width: 1.5;
-}
+.enn-line {stroke: var(--line); stroke-width: 1.5}
 
 .enn-node {
   circle {
