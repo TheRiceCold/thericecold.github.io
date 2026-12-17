@@ -7,7 +7,6 @@ import svgImporter from '../scripts/svgImporter.js?raw'
 import '../styles/about/main.css'
 
 import Info from '../../public/info.svg'
-import Email from '../../public/email.svg'
 
 import Layout from '../layouts/Layout.astro'
 import Profile from '../components/Profile.astro'
@@ -37,12 +36,8 @@ const script = await registerScript({
     <template data-i18n-list="skills">
       <div>
 	<div>
-	  <svg viewBox="0 0 40 40"
-	       stroke-width="1.6"
-	       stroke-linecap="round"
-	       stroke-linejoin="round"
-	       data-i18n-item-attr="data-svg:icon" />
-  	  <h3 data-i18n-item="label"/>
+	  <svg data-i18n-item-attr="data-svg:icon" />
+  		  <h3 data-i18n-item="label"/>
 	</div>
 	<p id="muted" data-i18n-item="description"/>
       </div>
@@ -50,63 +45,31 @@ const script = await registerScript({
   </div> <hr/>
 
   <div id="fit">
-    <h3 class="fit-yes-title">✓ Good fit</h3>
-    <h3 class="fit-no-title">✕ Not a fit</h3>
-    <p class="fit-yes-text">
-      Performance audits, small web tools and prototypes, open source work and technical writing. I work best with a clear goal and room to start small.
-    </p>
-    <p class="fit-no-text">
-      Unpaid spec work, projects without a clear owner, shifting scope on tight deadlines, or anything built around heavy tracking and ad tech.
-    </p>
+    <h3 data-i18n="fit-yes.title"/>
+    <h3 data-i18n="fit-no.title"/>
+    <p id="muted" data-i18n="fit-yes.text"/>
+    <p id="muted" data-i18n="fit-no.text"/>
   </div><hr/>
   <div id="links">
     <div>
-      <div id="orbit" style="height: 163.84px;">
-        <div class="orbit-ring" style="width: 244px; height: 87.84px;"/>
-        <a class="orbit-item"
-	   href="https://github.com/thericecold"
-	   target="_blank"
-	   rel="noopener"
-	   data-label="GitHub"
-	   draggable="false"
-	   style="transform: translate(250px, 53.92px) scale(0.86); opacity: 0.7; z-index: 5;">
-	  <svg viewBox="0 0 24 24">
-	    <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/>
-	  </svg>
-	</a>
-	<a class="orbit-item"
-	   href="mailto:dalewaltergh@gmail.com"
-	   target="_blank"
-	   rel="noopener"
-	   data-label="Email"
-	   draggable="false"
-	   style="transform: translate(128px, 97.84px) scale(1.1); opacity: 1; z-index: 10;"><Email/>
-	</a>
-	<a class="orbit-item"
-	   href="#blog"
-	   data-label="RSS"
-	   draggable="false"
-	   style="transform: translate(6px, 53.92px) scale(0.86); opacity: 0.7; z-index: 5;">
-	  <svg viewBox="0 0 24 24">
-	    <path d="M5 19h.01M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>
-	  </svg>
-	</a>
-	<a class="orbit-item"
-	   href="https://example.com/resume.pdf"
-	   target="_blank" rel="noopener"
-	   data-label="Résumé"
-	   draggable="false"
-	   style="transform: translate(128px, 10px) scale(0.62); opacity: 0.4; z-index: 0;">
-	  <svg viewBox="0 0 24 24">
-	    <path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>
-	  </svg>
-	</a>
+      <div id="orbit">
+        <div/>
+	<template data-i18n-list="orbit-links">
+	  <a target="_blank"
+	     draggable="false"
+	     data-i18n-item-attr="href:link"
+	     data-i18n-item-attr="data-label:label">
+	    <svg data-i18n-item-attr="data-svg:icon" />
+	  </a>
+	</template>
       </div>
-      <p id="caption"> <b/> <small>Drag the ring to spin it</small> </p>
+      <p id="caption"> <b/>
+	<small>Drag the ring to spin it</small>
+      </p>
     </div>
     <div id="notes">
-      <p>When you write, please include the context, the goal and any deadline.</p>
-      <p id="quote">“Small tools, sharp edges.”</p>
+      <p data-i18n="note"/>
+      <p id="quote" data-i18n="quote"/>
     </div>
   </div>
   <script is:inline set:html={script.code}/>

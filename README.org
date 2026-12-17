@@ -7,7 +7,7 @@ This website serves as documentation of my professional background, projects and
 ** Setup
 *** Manual
 *Prerequisite:* =Bun v1.4.5=
-+ *Clone the repo:* =git clone https://github.com/TheRiceCold/TheRiceCold.github.io=
++ *Clone the repo:* =git clone https://github.com/TheRiceCold/thericecold.github.io=
 + *Install modules:* =bun install=
 + *Run server:* =bun run dev=
 
