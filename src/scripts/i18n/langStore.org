@@ -1,0 +1,463 @@
+#+TITLE: i18n.js: declarative translations for static pages
+#+OPTIONS: toc:2 num:t ^:nil
+#+STARTUP: show2levels
+
+* Overview
+
+~i18n.js~ is a small, dependency-free runtime for translating a static page in
+the browser. Translations live in plain JavaScript objects. The HTML says
+which key goes where using ~data-i18n*~ attributes, and the runtime fills the
+page in whenever the language changes.
+
+*What it does:*
+  - Text, HTML and attribute translation from dotted keys.
+  - Repeated markup from arrays, using ~<template>~ elements, with nested
+    sublists.
+  - Language selection from a saved choice, then the browser's language list,
+    then English, with per-key fallback to English.
+  - Persistence of the chosen language in ~localStorage~.
+  - Hooks (rebinders and a DOM event) so other scripts can react to a change.
+
+What it does not do: plural rules, number or date formatting, lazy loading of
+dictionaries, or sanitizing of HTML translations.
+
+It is a *classic script* (not an ES module). It defines two globals,
+~translations~ and ~langStore~, and uses ES2021 syntax (~??=~, ~replaceAll~),
+so it needs a browser from roughly 2021 onward (Safari 14+, Chrome 85+,
+Firefox 79+).
+
+* Quick start
+
+** 1. Load the script and the dictionaries
+
+Order matters only in that ~i18n.js~ must come before the code that calls
+~langStore~.
+
+#+begin_src html
+<script src="i18n.js"></script>
+<script src="lang/en.js"></script>
+<script src="lang/fr.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => langStore.init())
+</script>
+#+end_src
+
+** 2. Register translations
+
+Each dictionary file calls ~registerTranslations~. Calls are merged, so
+different files can contribute to the same language.
+
+#+begin_src js
+langStore.registerTranslations({
+  en: {
+    nav: { home: 'Home', homeLabel: 'Go to the home page' },
+    greeting: 'Hello, {name}!',
+  },
+})
+#+end_src
+
+** 3. Mark up the page
+
+#+begin_src html
+<a href="/" data-i18n="nav.home" data-i18n-attr="aria-label:nav.homeLabel"></a>
+#+end_src
+
+** 4. Add a switcher
+
+#+begin_src js
+document.querySelector('#lang').addEventListener('click', () => langStore.next())
+#+end_src
+
+~next()~ cycles through the registered languages. For a specific language use
+~langStore.setLanguage('es')~.
+
+* Concepts
+
+** Keys
+
+A key is a dotted path into the current language's dictionary.
+
+| Key               | Resolves to                          |
+|-------------------+--------------------------------------|
+| ~nav.home~        | ~dict.nav.home~                      |
+| ~skills.1.name~   | ~dict.skills[1].name~                |
+| ~nav-bar.title~   | ~dict['nav-bar'].title~ (hyphens OK) |
+| ~skills-1~        | ~dict.skills[1]~ (legacy syntax)     |
+
+Notes:
+
+- Numeric segments index arrays.
+- The legacy ~name-N~ form is only used when no property literally named
+  ~name-N~ exists, so hyphenated keys are not misread as indexes.
+- Only own properties are followed. Keys such as ~constructor~ or
+  ~__proto__~ never resolve.
+- A key that cannot be resolved renders as the key text itself, which makes
+  gaps easy to see on the page.
+
+** Language selection
+
+The active language is the first match among:
+
+1. The explicit choice: the value saved in ~localStorage~ under ~lang~, or the
+   last successful ~setLanguage()~ call.
+2. Each entry of ~navigator.languages~, in order (or ~navigator.language~).
+3. ~en~.
+4. The first registered language, if ~en~ is not registered.
+
+A tag matches a registered language case-insensitively, first exactly
+(~zh-TW~ matches ~zh-TW~), then by its base subtag (~fr-CA~ matches ~fr~).
+
+The result is recomputed whenever translations are registered, so it is fine
+to load dictionaries in any order. Only an explicit ~setLanguage()~ writes to
+~localStorage~. Browser detection never does.
+
+** Fallback
+
+When a key is missing in the active language, ~t()~ tries English before
+giving up. A half-translated language therefore shows English for the missing
+parts instead of raw keys. This applies to lists too: if the active language
+has no array for a list key, the English array is rendered.
+
+** What gets updated, and when
+
+~updateI18nElements()~ (also called by ~init()~ and ~setLanguage()~) runs in
+this order:
+
+1. Sets ~<html lang>~ to the active language.
+2. Renders every ~<template data-i18n-list>~.
+3. Translates static ~data-i18n~, ~data-i18n-html~ and ~data-i18n-attr~
+   elements across the document, including those inside rendered list items.
+4. Schedules the rebinders (see [[#rebinders][Rebinders]]).
+
+The DOM is queried on every update. Nothing is cached, so elements added
+later are picked up by the next update.
+
+* Markup reference
+
+** Text: ~data-i18n~
+
+#+begin_src html
+<h1 data-i18n="site.title"></h1>
+<p  data-i18n="intro.a,intro.b" data-i18n-sep=" / "></p>
+#+end_src
+
+- Accepts one key or several separated by commas. Each key is trimmed.
+- Several keys are joined with ~data-i18n-sep~ (default: a single space).
+- Sets ~textContent~, which *replaces all child nodes*. Do not put the
+  attribute on an element that also contains an icon or other markup. Wrap
+  the text in its own ~<span>~ instead.
+- Strings and numbers are used. A key that resolves to an array or object
+  produces an empty string.
+
+** HTML: ~data-i18n-html~
+
+#+begin_src html
+<div data-i18n-html="about.body"></div>
+#+end_src
+
+Same key and separator rules as ~data-i18n~, but sets ~innerHTML~. The
+dictionaries must be trusted, because nothing is escaped or sanitized.
+
+** Attributes: ~data-i18n-attr~
+
+#+begin_src html
+<button data-i18n-attr="title:nav.home,aria-label:nav.homeLabel"></button>
+#+end_src
+
+- Entries are ~attribute:key~, separated by commas.
+- Attributes whose names start with ~on~ (~onclick~ and so on) are ignored, so
+  a dictionary cannot create event handlers.
+- A missing key sets the attribute to the key text, like the other
+  attributes.
+
+** Lists: ~<template data-i18n-list>~
+
+#+begin_src html
+<ul>
+  <template data-i18n-list="skills">
+    <li>
+      <strong data-i18n-item="name"></strong>
+      <em data-i18n-item="level"></em>
+    </li>
+  </template>
+</ul>
+#+end_src
+
+#+begin_src js
+skills: [
+  { name: 'Rust', level: 'Advanced' },
+  { name: 'Nix',  level: 'Intermediate' },
+]
+#+end_src
+
+- The key must resolve to an array. The template is cloned once per element.
+- Output is inserted *immediately after the template*. The runtime remembers
+  exactly which nodes it created and removes only those on the next update,
+  so siblings, headings and other lists in the same parent are never touched.
+- If the key does not resolve to an array, the old output is removed and
+  nothing new is rendered.
+- Static ~data-i18n~ attributes inside the template work normally.
+
+*** Item content: ~data-i18n-item~
+
+| Item type | ~data-i18n-item="path"~            | ~data-i18n-item~ (no path) |
+|-----------+------------------------------------+----------------------------|
+| string    | the string (path is ignored)       | the string                 |
+| object    | value at ~path~ (dotted paths OK)  | empty                      |
+
+Add ~data-i18n-html~ to the same element to write ~innerHTML~ instead of
+~textContent~. (On such elements the attribute is a flag, not a key.)
+
+*** Item attributes: ~data-i18n-item-attr~
+
+Format: ~attribute~ or ~attribute:expression~.
+
+| Form                         | Value written to the attribute                        |
+|------------------------------+-------------------------------------------------------|
+| ~title~                      | the same text as ~data-i18n-item~ on that element     |
+| ~title:description~          | ~item.description~ (a path into the item)             |
+| ~data-skill:{en}~            | the English text of the same item, lowercased         |
+| ~data-skill:skill-{en}~      | ~{en}~ replaced, then the whole result lowercased     |
+
+~{en}~ is meant for stable hooks that must not change with the language, for
+example CSS selectors or filter buttons. Details:
+
+- The English item is the one at the *same index* in the English list. Keep
+  the lists in the same order across languages.
+- For object items, ~{en}~ reads the field named by ~data-i18n-item~ *on the
+  same element*. Put both attributes on one element:
+  ~<strong data-i18n-item="name" data-i18n-item-attr="data-skill:{en}">~.
+- If there is no English counterpart (list shorter, English not registered),
+  the item's own text is used, so the attribute is never ~undefined~.
+- Lowercasing only happens when ~{en}~ is present.
+- As with ~data-i18n-attr~, names beginning with ~on~ are ignored.
+- An element may carry ~data-i18n-item-attr~ without ~data-i18n-item~. The
+  attribute is set and the element's content is left alone.
+
+** Sublists: ~<template data-i18n-sublist>~
+
+#+begin_src html
+<template data-i18n-list="skills">
+  <li>
+    <strong data-i18n-item="name"></strong>
+    <ul>
+      <template data-i18n-sublist="tags">
+        <li data-i18n-item data-i18n-item-attr="data-tag:{en}"></li>
+      </template>
+    </ul>
+  </li>
+</template>
+#+end_src
+
+#+begin_src js
+skills: [{ name: 'Rust', tags: ['Systems', 'WebAssembly'] }]
+#+end_src
+
+- The value of ~data-i18n-sublist~ is a path into the *current item*, and it
+  must resolve to an array there.
+- Sublists render after their template inside each cloned item, and may be
+  nested to any depth.
+- ~{en}~ works inside sublists too, using the matching sublist of the English
+  item.
+- Sublist output is discarded with its parent item on every re-render, so
+  there is nothing to clean up separately.
+
+* JavaScript API
+
+All members are on the global ~langStore~.
+
+| Member                         | Returns   | Description                                             |
+|--------------------------------+-----------+---------------------------------------------------------|
+| ~registerTranslations(obj)~    | nothing   | Deep-merge ~{ lang: dictionary }~ into the store        |
+| ~init()~                       | nothing   | Same as ~updateI18nElements()~. Safe to call repeatedly |
+| ~updateI18nElements()~         | nothing   | Re-render the whole document in the active language     |
+| ~setLanguage(code)~            | boolean   | Switch, save, re-render, dispatch an event              |
+| ~next()~                       | boolean   | Switch to the next registered language                  |
+| ~t(key, vars?)~                | any       | Look up a key                                           |
+| ~getLanguages()~               | string[]  | Registered language codes, in registration order        |
+| ~current~ (getter)             | string    | The active language code                                |
+| ~onRebind(fn)~                 | function  | Register a callback. Returns an unsubscribe function    |
+| ~setDebug(bool)~               | nothing   | Log missing keys and unknown languages to the console   |
+
+** ~registerTranslations(pageTranslations)~
+
+- Objects are merged recursively. Arrays and primitive values are *replaced*,
+  not concatenated.
+- Entries that are not plain objects, and the keys ~__proto__~,
+  ~constructor~ and ~prototype~, are ignored.
+- It does *not* re-render. Call ~updateI18nElements()~ afterwards if the page
+  is already showing.
+
+** ~setLanguage(code)~
+
+Matches ~code~ using the rules in [[*Language selection][Language selection]]. On success it saves the
+resolved code to ~localStorage~, re-renders, dispatches ~i18n:change~ and
+returns ~true~. An unknown language changes nothing and returns ~false~.
+
+** ~next()~
+
+Moves to the following language in registration order, wrapping around.
+Returns ~false~ if fewer than two languages are registered, otherwise the
+result of ~setLanguage~.
+
+** ~t(key, vars)~
+
+#+begin_src js
+langStore.t('nav.home')                      // 'Home'
+langStore.t('greeting', { name: 'Ada' })     // 'Hello, Ada!'
+langStore.t('skills.0.name')                 // 'Rust'
+langStore.t('skills')                        // the whole array
+langStore.t('does.not.exist')                // 'does.not.exist'
+#+end_src
+
+- Returns whatever the key resolves to: string, array or object.
+- ~{name}~ placeholders are replaced only in strings and only when ~vars~ is
+  given. Unknown placeholders are left as written.
+- The special key ~themeVal~ is handled when ~window.themeStore~ exists: the
+  store's ~current~ value is itself looked up as a key. If it has no
+  translation, the raw value is returned.
+
+* Events and hooks
+
+** DOM event: ~i18n:change~
+:PROPERTIES:
+:CUSTOM_ID: event
+:END:
+
+Dispatched on ~document~ by ~setLanguage()~ (and therefore ~next()~) after the
+DOM has been updated. It is *not* fired by ~init()~ or by a direct
+~updateI18nElements()~ call.
+
+#+begin_src js
+document.addEventListener('i18n:change', e => {
+  console.log('now', e.detail.lang)
+})
+#+end_src
+
+** Rebinders
+:PROPERTIES:
+:CUSTOM_ID: rebinders
+:END:
+
+Use ~onRebind~ for code that must re-attach to DOM nodes that the runtime has
+just replaced, such as list items: a filter bar, a graph layout, tooltips.
+
+#+begin_src js
+const off = langStore.onRebind(() => {
+  document.querySelectorAll('[data-skill]').forEach(setupTooltip)
+})
+// later: off()
+#+end_src
+
+- Callbacks run about 10 ms after the *last* update, so a burst of updates
+  results in a single call.
+- They fire after every ~updateI18nElements()~, including from ~init()~.
+- An exception in one callback is logged with ~console.error~ and does not
+  stop the others.
+- Registering the same function twice has no extra effect.
+- ~onRebind~ returns a function that unregisters the callback. Call it when
+  a component is torn down, to avoid callbacks piling up.
+
+* Complete example
+
+#+begin_src html
+<!doctype html>
+<html>
+<body>
+  <nav>
+    <a href="/" data-i18n="nav.home" data-i18n-attr="aria-label:nav.homeLabel"></a>
+    <button id="lang" type="button" data-i18n="nav.switch"></button>
+  </nav>
+
+  <h2 data-i18n="skills_title"></h2>
+  <ul id="skills">
+    <template data-i18n-list="skills">
+      <li>
+        <strong data-i18n-item="name" data-i18n-item-attr="data-skill:{en}"></strong>
+        <ul>
+          <template data-i18n-sublist="tags">
+            <li data-i18n-item data-i18n-item-attr="data-tag:{en}"></li>
+          </template>
+        </ul>
+      </li>
+    </template>
+  </ul>
+
+  <script src="i18n.js"></script>
+  <script>
+    langStore.registerTranslations({
+      en: {
+        nav: { home: 'Home', homeLabel: 'Go to the home page', switch: 'Français' },
+        skills_title: 'Skills',
+        skills: [
+          { name: 'Rust', tags: ['Systems', 'WebAssembly'] },
+          { name: 'Nix',  tags: ['Packaging'] },
+        ],
+      },
+      fr: {
+        nav: { home: 'Accueil', homeLabel: "Aller à l'accueil", switch: 'English' },
+        skills_title: 'Compétences',
+        skills: [
+          { name: 'Rust', tags: ['Systèmes', 'WebAssembly'] },
+          { name: 'Nix',  tags: ['Paquets'] },
+        ],
+      },
+    })
+
+    document.getElementById('lang').addEventListener('click', () => langStore.next())
+    langStore.init()
+  </script>
+</body>
+</html>
+#+end_src
+
+Rendered in French, the first skill becomes
+~<strong data-skill="rust">Rust</strong>~ and its first tag
+~<li data-tag="systems">Systèmes</li>~. The ~data-*~ values stay English, so
+CSS and scripts can rely on them.
+
+* Security notes
+
+- ~data-i18n-html~ and ~data-i18n-item~ with ~data-i18n-html~ write
+  ~innerHTML~ without sanitizing. Keep dictionaries under your control, and
+  never merge user-supplied text into them.
+- Attribute names starting with ~on~ are refused, which closes the easiest
+  route from a dictionary to script execution. It does not make untrusted
+  dictionaries safe. Attributes such as ~href~ and ~src~ are still accepted.
+- ~registerTranslations~ and key resolution ignore prototype keys, so data
+  cannot reach ~Object.prototype~ through a crafted dictionary or key.
+
+* Troubleshooting
+
+Call ~langStore.setDebug(true)~ before ~init()~ to log missing keys (once per
+key) and rejected language codes.
+
+| Symptom                                         | Likely cause                                                            |
+|-------------------------------------------------+-------------------------------------------------------------------------|
+| Raw key text appears on the page                | Key typo, or the key is missing in both the active language and English |
+| Everything stays in English                     | The target language was never registered, or ~init()~ ran before it was |
+| Language resets on reload                       | ~localStorage~ blocked (private mode, sandboxed iframe). Failure is silent |
+| An icon inside a translated element disappears  | ~data-i18n~ replaces child nodes. Wrap the text in a ~<span>~           |
+| ~data-skill~ is empty on object items           | ~data-i18n-item="field"~ missing on the same element as the ~{en}~ attribute |
+| List item has the wrong ~{en}~ value            | English and translated arrays are in a different order                  |
+| Attribute from a dictionary not applied         | The attribute name starts with ~on~                                     |
+| Handlers on list items stop working after a switch | Items are recreated each update. Re-attach in an ~onRebind~ callback, or use event delegation |
+
+* Changes from the previous version
+
+| Area                  | Before                                              | Now                                                         |
+|-----------------------+-----------------------------------------------------+-------------------------------------------------------------|
+| ~next()~              | Threw ~ReferenceError~ (~languages~ undefined)      | Cycles ~Object.keys(translations)~                          |
+| ~init()~              | Only cached elements. Update before it threw        | Renders. No caches, callable any time                       |
+| List cleanup          | Removed *all* non-template children of the parent   | Removes only nodes the template generated                   |
+| List placement        | Appended at the end of the parent                   | Inserted right after the template                           |
+| ~{en}~                | String items only, top-level key only, could print ~undefined~ | Strings and objects, dotted keys, sublists, safe fallback |
+| Sublists              | One level, wrong English context                    | Any depth, correct context                                  |
+| Hyphenated keys       | ~nav-bar~ was read as ~nav~ index ~bar~             | Work. ~name-N~ index syntax kept as a fallback              |
+| Initial language      | Unvalidated, could point at nothing                 | Validated against registered languages, with region matching |
+| Missing key           | Raw key                                             | English fallback first, then the raw key                    |
+| ~registerTranslations~| Shallow merge                                       | Deep merge, prototype keys ignored                          |
+| ~data-i18n-sep~       | Ignored for HTML                                    | Applies to HTML                                             |
+| ~onRebind~            | No way to unsubscribe                               | Returns an unsubscribe function                             |
+| Side effects          | None                                                | Sets ~<html lang>~. ~setLanguage~ fires ~i18n:change~       |
+| ~translations~        | ~let~                                               | ~const~. Do not reassign it, use ~registerTranslations~     |

@@ -1,7 +1,7 @@
 (() => {
   const orbit = $('#orbit')
-  const ring = $('.orbit-ring')
-  const items = [...orbit.querySelectorAll('.orbit-item')]
+  const ring = $('#orbit div')
+  const items = [...orbit.querySelectorAll('#orbit a')]
   if (!items.length) return
 
   const ITEM_SIZE = 56
@@ -151,7 +151,7 @@
 
   // Tabbing to an icon with the keyboard spins it to the front.
   orbit.addEventListener('focusin', e => {
-    const item = e.target.closest('.orbit-item')
+    const item = e.target.closest('a')
     if (!item || !item.matches(':focus-visible')) return
     const target = FRONT - items.indexOf(item) * step
     settleAt(target + TAU * Math.round((angle - target) / TAU)) // the closest equivalent angle

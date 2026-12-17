@@ -22,7 +22,28 @@ en:
       icon: illustration
       description: >-
         I love illustrating in diverse styles with a variety of techniques.
+  fit-yes:
+    title: ✓ Good fit
+    text: Performance audits, small web tools and prototypes, open source work and technical writing. I work best with a clear goal and room to start small.
+  fit-no:
+    title: ✕ Not a fit
+    text: Unpaid spec work, projects without a clear owner, shifting scope on tight deadlines, or anything built around heavy tracking and ad tech.
 
+  orbit-links:
+    - label: Résumé
+      link: https://example.com/resume.pdf
+      icon: file
+    - label: GitHub
+      link: https://github.com/thericecold
+      icon: github
+    - label: RSS
+      link: #blog
+      icon: email
+    - label: Email
+      link: 'mailto:dalewaltergh@gmail.com'
+      icon: email
+  note: When you write, please include the context, the goal and any deadline.
+  quote: “Small tools, sharp edges.”
 es:
   page: Sobre mí
   visit: Ir a

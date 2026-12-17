@@ -2,7 +2,7 @@ import {minify} from "terser"
 import {loadYaml} from "./loadYaml"
 
 import outlineScript from "./outline.js?raw"
-import langStoreScript from "./langStore.js?raw"
+import langStoreScript from "./i18n/langStore.js?raw"
 import memoryReportScript from "./memoryReport.js?raw"
 
 export const registerTranslations = page => `langStore.registerTranslations(${loadYaml(`./src/i18n/translations/${page}.yml`)})`
