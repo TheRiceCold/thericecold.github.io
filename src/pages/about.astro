@@ -14,7 +14,13 @@ import Profile from '../components/Profile.astro'
 const script = await registerScript({
   page:'about',
   extraTranslations: ['profile'],
-  extraScripts: [profileScript, orbitScript, svgImporter]
+  extraScripts: [
+    profileScript,
+    `langStore.onRebind(() => {
+       ${svgImporter}
+       ${orbitScript}
+     })`
+  ],
 })
 ---
 <Layout page="about" description="About TheRiceCold">
@@ -36,7 +42,7 @@ const script = await registerScript({
     <template data-i18n-list="skills">
       <div>
 	<div>
-	  <svg data-i18n-item-attr="data-svg:icon" />
+	  <svg data-i18n-item-attr="data-svg:{en.icon}" />
   		  <h3 data-i18n-item="label"/>
 	</div>
 	<p id="muted" data-i18n-item="description"/>
@@ -59,7 +65,7 @@ const script = await registerScript({
 	     draggable="false"
 	     data-i18n-item-attr="href:link"
 	     data-i18n-item-attr="data-label:label">
-	    <svg data-i18n-item-attr="data-svg:icon" />
+	    <svg data-i18n-item-attr="data-svg:{en.icon}" />
 	  </a>
 	</template>
       </div>

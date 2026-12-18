@@ -4,6 +4,8 @@ const FALLBACK_LANG = 'en'
 const REBIND_DELAY = 10
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 const LEGACY_INDEX = /^(.+)-(\d+)$/
+const EN_TOKEN = /\{en(?:\.([^}]+))?\}/ // {en} or {en.field.path}
+const EN_TOKEN_ALL = new RegExp(EN_TOKEN.source, 'g')
 
 const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k)
 const isObject = v => typeof v === 'object' && v !== null
@@ -45,25 +47,28 @@ const mergeDeep = (target, source) => {
 
 const langStore = (() => {
   const rebinders = new Set()
-  const generated = new WeakMap() // list <template> -> nodes rendered from it
+  const generated = new WeakMap()
   const warned = new Set()
   let debounceTimer = null
   let debug = false
 
-  const warn = (...args) => { if (debug) console.warn('[i18n]', ...args) }
-
-  // ---- language selection -------------------------------------------------
+  const warn = (...args) => {
+    if (debug) console.warn('[i18n]', ...args)
+  }
 
   const readStoredLang = () => {
-    try { return localStorage.getItem('lang') } catch { return null }
+    try {
+      return localStorage.getItem('lang')
+    } catch { return null }
   }
   const storeLang = lang => {
-    try { localStorage.setItem('lang', lang) }
-    catch { /* private mode / sandboxed iframe */ }
+    try {
+      localStorage.setItem('lang', lang)
+    } catch { /* private mode / sandboxed iframe */ }
   }
 
-  let chosen = readStoredLang() // explicit choice: stored, or set via setLanguage
-  let resolved = null // cache; reset whenever translations or the choice change
+  let chosen = readStoredLang()
+  let resolved = null
 
   // "zh-TW" -> exact "zh-TW" if registered, else "zh"; case-insensitive.
   const matchLang = tag => {
@@ -89,8 +94,6 @@ const langStore = (() => {
   }
 
   const lang = () => (resolved ??= pickLang())
-
-  // ---- lookup -------------------------------------------------------------
 
   const lookup = (code, key) => resolve(translations[code], key)
 
@@ -121,8 +124,7 @@ const langStore = (() => {
 
   const registerTranslations = (pageTranslations = {}) => {
     for (const [code, dict] of Object.entries(pageTranslations)) {
-      if (UNSAFE_KEYS.has(code) || !isPlainObject(dict))
-	continue
+      if (UNSAFE_KEYS.has(code) || !isPlainObject(dict)) continue
       if (!hasOwn(translations, code))
 	translations[code] = {}
       mergeDeep(translations[code], dict)
@@ -130,11 +132,8 @@ const langStore = (() => {
     resolved = null
   }
 
-  // ---- DOM: static elements ----------------------------------------------
-
   const setAttr = (el, attr, value) => {
-    if (!attr || /^on/i.test(attr))
-      return // never let a dictionary create event handlers
+    if (!attr || /^on/i.test(attr)) return
     el.setAttribute(attr, value)
   }
 
@@ -145,7 +144,6 @@ const langStore = (() => {
     for (const el of root.querySelectorAll('[data-i18n]'))
       el.textContent = joinKeys(el.dataset.i18n, el.dataset.i18nSep ?? ' ')
 
-    // :not([data-i18n-item]) because list items use data-i18n-html as a flag
     for (const el of root.querySelectorAll('[data-i18n-html]:not([data-i18n-item])'))
       el.innerHTML = joinKeys(el.dataset.i18nHtml, el.dataset.i18nSep ?? ' ')
 
@@ -158,8 +156,6 @@ const langStore = (() => {
     }
   }
 
-  // ---- DOM: lists ---------------------------------------------------------
-
   // Strings are used as-is; objects are read through `key`.
   const itemValue = (item, key) =>
     asText(isObject(item) ? (key ? resolve(item, key) : undefined) : item)
@@ -169,8 +165,7 @@ const langStore = (() => {
 
     if ('i18nItem' in el.dataset) {
       const value = itemValue(item, key)
-      if ('i18nHtml' in el.dataset)
-	el.innerHTML = value
+      if ('i18nHtml' in el.dataset) el.innerHTML = value
       else el.textContent = value
     }
 
@@ -181,11 +176,17 @@ const langStore = (() => {
     const expr = i < 0 ? '' : spec.slice(i + 1).trim()
 
     let value
-    if (expr.includes('{en}')) {
-      // Same index in the English list; fall back to the item itself if there is none.
-      const en = itemValue(enItem, key) || itemValue(item, key)
-      value = expr.replaceAll('{en}', () => en).toLowerCase()
-    } else value = itemValue(item, expr || key)
+    if (EN_TOKEN.test(expr)) {
+      // English item at the same index; fall back to the item itself if there is none.
+      value = expr
+        .replace(EN_TOKEN_ALL, (_, path) => {
+          const field = path ?? key
+          return itemValue(enItem, field) || itemValue(item, field)
+        })
+        .toLowerCase()
+    } else {
+      value = itemValue(item, expr || key)
+    }
     setAttr(el, attr, value)
   }
 
@@ -235,7 +236,7 @@ const langStore = (() => {
     const code = lang()
     document.documentElement.lang = code
 
-    renderLists() // first, so static keys inside list items get translated too
+    renderLists()                // first, so static keys inside list items get translated too
     applyStatic(document)
 
     clearTimeout(debounceTimer)
@@ -259,19 +260,18 @@ const langStore = (() => {
     resolved = null
     storeLang(match)
     updateI18nElements()
-    document.dispatchEvent(new CustomEvent('i18n:change', {
-      detail: { lang: match }
-    }))
+    document.dispatchEvent(new CustomEvent('i18n:change', { detail: { lang: match } }))
     return true
   }
 
   const nextLanguage = () => {
     const langs = Object.keys(translations)
     if (langs.length < 2) return false
-    return setLanguage(langs[(langs.indexOf(lang()) + 1) % langs.length])
+    return setLanguage(langs[
+      (langs.indexOf(lang()) + 1) % langs.length
+    ])
   }
 
-  // Returns an unsubscribe function.
   const onRebind = fn => {
     rebinders.add(fn)
     return () => rebinders.delete(fn)
