@@ -9,14 +9,15 @@ the browser. Translations live in plain JavaScript objects. The HTML says
 which key goes where using ~data-i18n*~ attributes, and the runtime fills the
 page in whenever the language changes.
 
-*What it does:*
-  - Text, HTML and attribute translation from dotted keys.
-  - Repeated markup from arrays, using ~<template>~ elements, with nested
-    sublists.
-  - Language selection from a saved choice, then the browser's language list,
-    then English, with per-key fallback to English.
-  - Persistence of the chosen language in ~localStorage~.
-  - Hooks (rebinders and a DOM event) so other scripts can react to a change.
+What it does:
+
+- Text, HTML and attribute translation from dotted keys.
+- Repeated markup from arrays, using ~<template>~ elements, with nested
+  sublists, and constant fields (links, icons) shared by all languages.
+- Language selection from a saved choice, then the browser's language list,
+  then English, with per-key fallback to English.
+- Persistence of the chosen language in ~localStorage~.
+- Hooks (rebinders and a DOM event) so other scripts can react to a change.
 
 What it does not do: plural rules, number or date formatting, lazy loading of
 dictionaries, or sanitizing of HTML translations.
@@ -69,7 +70,7 @@ document.querySelector('#lang').addEventListener('click', () => langStore.next()
 #+end_src
 
 ~next()~ cycles through the registered languages. For a specific language use
-~langStore.setLanguage('es')~.
+~langStore.setLanguage('fr')~.
 
 * Concepts
 
@@ -212,27 +213,81 @@ Add ~data-i18n-html~ to the same element to write ~innerHTML~ instead of
 
 Format: ~attribute~ or ~attribute:expression~.
 
-| Form                         | Value written to the attribute                        |
-|------------------------------+-------------------------------------------------------|
-| ~title~                      | the same text as ~data-i18n-item~ on that element     |
-| ~title:description~          | ~item.description~ (a path into the item)             |
-| ~data-skill:{en}~            | the English text of the same item, lowercased         |
-| ~data-skill:skill-{en}~      | ~{en}~ replaced, then the whole result lowercased     |
+| Form                           | Value written to the attribute                              |
+|--------------------------------+-------------------------------------------------------------|
+| ~title~                        | the same text as ~data-i18n-item~ on that element           |
+| ~title:description~            | ~item.description~ (a path into the item)                   |
+| ~data-skill:{en.name}~         | English ~name~ of the same item, lowercased                 |
+| ~data-skill:{en}~              | English text of the element's own ~data-i18n-item~ field (or the string item itself), lowercased |
+| ~data-skill:skill-{en.name}~   | token replaced, then the whole result lowercased            |
 
-~{en}~ is meant for stable hooks that must not change with the language, for
-example CSS selectors or filter buttons. Details:
+~{en.field}~ is meant for stable hooks that must not change with the language,
+for example CSS selectors or filter buttons. ~field~ is a dotted path into the
+item (~{en.meta.slug}~ works). Details:
 
 - The English item is the one at the *same index* in the English list. Keep
   the lists in the same order across languages.
-- For object items, ~{en}~ reads the field named by ~data-i18n-item~ *on the
-  same element*. Put both attributes on one element:
-  ~<strong data-i18n-item="name" data-i18n-item-attr="data-skill:{en}">~.
+- ~{en.field}~ names its own field, so the element does *not* need
+  ~data-i18n-item~. It can sit on a wrapper such as the ~<li>~:
+  ~<li data-i18n-item-attr="data-skill:{en.name}">~.
+- Plain ~{en}~ has no field name, so it reuses the one from ~data-i18n-item~
+  on the same element. For string items it is simply the English string, which
+  is why ~{en}~ is the right form in sublists of strings.
 - If there is no English counterpart (list shorter, English not registered),
-  the item's own text is used, so the attribute is never ~undefined~.
-- Lowercasing only happens when ~{en}~ is present.
+  the item's own value is used, so the attribute is never ~undefined~.
+- Lowercasing only happens when an ~{en}~ token is present.
+- Lowercasing makes ~{en}~ unsuitable for URLs and file names. Use
+  [[#const-data][constant data]] for those. To pin a value that is not English,
+  store it as a field in each item (for example ~id~) and use ~data-x:id~.
 - As with ~data-i18n-attr~, names beginning with ~on~ are ignored.
 - An element may carry ~data-i18n-item-attr~ without ~data-i18n-item~. The
   attribute is set and the element's content is left alone.
+
+*** Constant data: ~data-i18n-item-const~
+:PROPERTIES:
+:CUSTOM_ID: const-data
+:END:
+
+For values that are the same in every language, such as links, icons, years or
+ids, mark them as constant. They are always read from the *English item* (the
+fallback language) at the same index. Other languages do not have to repeat
+them, and cannot change them.
+
+#+begin_src html
+<a data-i18n-item="name" data-i18n-item-const="href:url"></a>
+<img data-i18n-item-const="src:icon" data-i18n-item-attr="alt:name">
+#+end_src
+
+#+begin_src js
+en: { projects: [{ name: 'My Site', url: 'https://example.com/Site', icon: 'site.svg' }] },
+fr: { projects: [{ name: 'Mon site' }] },   // url and icon are not repeated
+#+end_src
+
+Format: ~target:field~ entries separated by commas. ~target~ is an attribute
+name, or ~text~ / ~html~ to set the element's content. ~field~ is a dotted path
+into the item.
+
+- The value comes from the English item at the *same index*, so keep the
+  lists in the same order across languages.
+- English always wins. If the French item also defines ~url~, the English value
+  is still used.
+- If English has no value (list shorter, field missing, English not registered),
+  the active item's own value is used instead.
+- Values are copied as written. Unlike ~{en}~, nothing is lowercased, so URLs
+  and file names keep their case.
+- An empty value writes no attribute at all, so you never get ~src=""~ or
+  ~href=""~. ~text~ and ~html~ targets are set even when empty.
+- Names beginning with ~on~ are ignored, as elsewhere.
+- It can be combined with ~data-i18n-item~ and ~data-i18n-item-attr~ on the
+  same element, which is how the ~<img>~ above gets a constant ~src~ and a
+  translated ~alt~. Constants are applied last, so a ~text~ or ~html~ constant
+  overrides the element's ~data-i18n-item~ content.
+- It works inside sublists, using the matching sublist of the English item.
+
+Static elements (outside lists) need no option. Put the value directly in the
+HTML, or define the key only under ~en~: a key missing from the active language
+falls back to English, so ~data-i18n-attr="href:links.github"~ stays constant
+as long as no other language defines ~links.github~.
 
 ** Sublists: ~<template data-i18n-sublist>~
 
@@ -257,7 +312,7 @@ skills: [{ name: 'Rust', tags: ['Systems', 'WebAssembly'] }]
   must resolve to an array there.
 - Sublists render after their template inside each cloned item, and may be
   nested to any depth.
-- ~{en}~ works inside sublists too, using the matching sublist of the English
+- ~{en}~ and ~{en.field}~ work inside sublists too, using the matching sublist of the English
   item.
 - Sublist output is discarded with its parent item on every re-render, so
   there is nothing to clean up separately.
@@ -372,8 +427,8 @@ const off = langStore.onRebind(() => {
   <h2 data-i18n="skills_title"></h2>
   <ul id="skills">
     <template data-i18n-list="skills">
-      <li>
-        <strong data-i18n-item="name" data-i18n-item-attr="data-skill:{en}"></strong>
+      <li data-i18n-item-attr="data-skill:{en.name}">
+        <a data-i18n-item="name" data-i18n-item-const="href:url"></a>
         <ul>
           <template data-i18n-sublist="tags">
             <li data-i18n-item data-i18n-item-attr="data-tag:{en}"></li>
@@ -390,8 +445,8 @@ const off = langStore.onRebind(() => {
         nav: { home: 'Home', homeLabel: 'Go to the home page', switch: 'Français' },
         skills_title: 'Skills',
         skills: [
-          { name: 'Rust', tags: ['Systems', 'WebAssembly'] },
-          { name: 'Nix',  tags: ['Packaging'] },
+          { name: 'Rust', url: 'https://www.rust-lang.org/', tags: ['Systems', 'WebAssembly'] },
+          { name: 'Nix',  url: 'https://nixos.org/',         tags: ['Packaging'] },
         ],
       },
       fr: {
@@ -411,10 +466,10 @@ const off = langStore.onRebind(() => {
 </html>
 #+end_src
 
-Rendered in French, the first skill becomes
-~<strong data-skill="rust">Rust</strong>~ and its first tag
-~<li data-tag="systems">Systèmes</li>~. The ~data-*~ values stay English, so
-CSS and scripts can rely on them.
+Rendered in French, the first skill's ~<li>~ gets ~data-skill="rust"~, its link
+keeps the English ~href~ (the French items do not repeat ~url~), and its first
+tag is ~<li data-tag="systems">Systèmes</li>~. The ~data-*~ and ~href~ values
+stay the same in every language, so CSS and scripts can rely on them.
 
 * Security notes
 
@@ -438,8 +493,9 @@ key) and rejected language codes.
 | Everything stays in English                     | The target language was never registered, or ~init()~ ran before it was |
 | Language resets on reload                       | ~localStorage~ blocked (private mode, sandboxed iframe). Failure is silent |
 | An icon inside a translated element disappears  | ~data-i18n~ replaces child nodes. Wrap the text in a ~<span>~           |
-| ~data-skill~ is empty on object items           | ~data-i18n-item="field"~ missing on the same element as the ~{en}~ attribute |
-| List item has the wrong ~{en}~ value            | English and translated arrays are in a different order                  |
+| ~data-skill~ is empty on object items           | Plain ~{en}~ used without ~data-i18n-item="field"~ on the element. Use ~{en.field}~ |
+| List item has the wrong English value              | English and translated arrays are in a different order                  |
+| Constant is missing or comes from the wrong item | English list is shorter or in a different order. Constants are matched by index |
 | Attribute from a dictionary not applied         | The attribute name starts with ~on~                                     |
 | Handlers on list items stop working after a switch | Items are recreated each update. Re-attach in an ~onRebind~ callback, or use event delegation |
 
@@ -451,7 +507,7 @@ key) and rejected language codes.
 | ~init()~              | Only cached elements. Update before it threw        | Renders. No caches, callable any time                       |
 | List cleanup          | Removed *all* non-template children of the parent   | Removes only nodes the template generated                   |
 | List placement        | Appended at the end of the parent                   | Inserted right after the template                           |
-| ~{en}~                | String items only, top-level key only, could print ~undefined~ | Strings and objects, dotted keys, sublists, safe fallback |
+| ~{en}~                | String items only, top-level key only, could print ~undefined~ | ~{en}~ and ~{en.field}~, strings and objects, dotted keys, sublists, safe fallback |
 | Sublists              | One level, wrong English context                    | Any depth, correct context                                  |
 | Hyphenated keys       | ~nav-bar~ was read as ~nav~ index ~bar~             | Work. ~name-N~ index syntax kept as a fallback              |
 | Initial language      | Unvalidated, could point at nothing                 | Validated against registered languages, with region matching |
@@ -460,4 +516,5 @@ key) and rejected language codes.
 | ~data-i18n-sep~       | Ignored for HTML                                    | Applies to HTML                                             |
 | ~onRebind~            | No way to unsubscribe                               | Returns an unsubscribe function                             |
 | Side effects          | None                                                | Sets ~<html lang>~. ~setLanguage~ fires ~i18n:change~       |
+| Constant data         | Repeat links and icons in every language            | ~data-i18n-item-const~ reads them from the English item     |
 | ~translations~        | ~let~                                               | ~const~. Do not reassign it, use ~registerTranslations~     |

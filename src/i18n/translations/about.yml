@@ -13,7 +13,8 @@ en:
     - label: Software Engineering
       icon: system
       description: >-
-        I design and build reliable, maintainable software systems end to end.
+        I design and build reliable,
+        maintainable software systems end to end.
     - label: Programming
       icon: code
       description: >-
@@ -28,7 +29,6 @@ en:
   fit-no:
     title: ✕ Not a fit
     text: Unpaid spec work, projects without a clear owner, shifting scope on tight deadlines, or anything built around heavy tracking and ad tech.
-
   orbit-links:
     - label: Résumé
       link: https://example.com/resume.pdf
@@ -55,13 +55,74 @@ es:
       data: '+639701498672'
     - label: País
       data: Filipinas
-
+  skills:
+    - label: Desarrollo de software
+      icon: system
+      description: >-
+        Diseño y desarrollo soluciones de software sólidas,
+        fiables y fáciles de mantener,
+        abarcando todo el proceso de principio a fin.
+    - label: Programación
+      icon: code
+      description: >-
+        Escribo código claro, eficiente y bien estructurado,
+        adaptándome a distintos lenguajes y paradigmas de programación.
+    - label: Ilustraciones
+      icon: illustration
+      description: >-
+        Disfruto creando ilustraciones en distintos estilos y
+        explorando una amplia variedad de técnicas artísticas.
 ja:
   page: について
   visit: 訪問
   profession: プログラマー | 芸術家 | ライタ
-
+  contact:
+    - label: メール
+      data: thericecold@proton.me
+    - label: 電話番号
+      data: '+639701498672'
+    - label: 国
+      data: フィリピン
+  skills:
+    - label: コーディング
+      icon: system
+      description: >-
+        設計から開発まで、
+        信頼性と保守性に優れたソフトウェアシステムを一貫して構築します。
+    - label: コーディング
+      icon: code
+      description: >-
+        さまざまなプログラミング言語やパラダイムを活用し、
+        読みやすく効率的で質の高いコードを書きます。
+    - label: イラスト
+      icon: illustration
+      description: >-
+        多彩なスタイルや技法を取り入れながら、
+        幅広い表現のイラストを制作することを楽しんでいます。
 de:
   page: über
   visit: Besuch
   profession: Programmierer | Künstler | Schriftsteller
+  contact:
+    - label: Email
+      data: thericecold@proton.me
+    - label: Telefonnummer
+      data: '+639701498672'
+    - label: Land
+      data: Philippinen
+  skills:
+    - label: Softwareentwicklung
+      icon: system
+      description: >-
+        Ich entwerfe und baue zuverlässige,
+        wartungsfreundliche Software-Systeme von Grund auf.
+    - label: Programmieren
+      icon: code
+      description: >-
+        Ich schreibe sauberen, effizienten Code in
+        verschiedenen Sprachen und Paradigmen.
+    - label: Illustration
+      icon: illustration
+      description: >-
+        Ich liebe es, in verschiedenen Stilen mit
+        unterschiedlichen Techniken zu illustrieren.
