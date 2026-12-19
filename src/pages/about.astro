@@ -14,13 +14,8 @@ import Profile from '../components/Profile.astro'
 const script = await registerScript({
   page:'about',
   extraTranslations: ['profile'],
-  extraScripts: [
-    profileScript,
-    `langStore.onRebind(() => {
-       ${svgImporter}
-       ${orbitScript}
-     })`
-  ],
+  extraScripts: [profileScript],
+  rebindScripts: [orbitScript, svgImporter]
 })
 ---
 <Layout page="about" description="About TheRiceCold">
@@ -55,7 +50,8 @@ const script = await registerScript({
     <h3 data-i18n="fit-no.title"/>
     <p id="muted" data-i18n="fit-yes.text"/>
     <p id="muted" data-i18n="fit-no.text"/>
-  </div><hr/>
+  </div> <hr/>
+
   <div id="links">
     <div>
       <div id="orbit">

@@ -4,7 +4,7 @@ const items = [...orbit.querySelectorAll('#orbit a')]
 if (!items.length) return
 
 const ITEM_SIZE = 56
-const FRONT = Math.PI / 2
+const FRONT = Math.PI / 2 // the angle that faces the visitor (bottom of the ring)
 const step = TAU / items.length
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
 const mod = (n, m) => ((n % m) + m) % m
@@ -29,7 +29,7 @@ let shownName = ''
 const nearestSnap = () => FRONT - Math.round((FRONT - angle) / step) * step
 
 // Size the ring to its container, then place the icons.
-function layout() {
+function renderOrbit() {
   const width = orbit.clientWidth
   radiusX = Math.max(40, Math.min(width / 2 - ITEM_SIZE / 2 - 6, 130))
   radiusY = radiusX * 0.36
@@ -153,13 +153,12 @@ orbit.addEventListener('focusin', e => {
   const item = e.target.closest('a')
   if (!item || !item.matches(':focus-visible')) return
   const target = FRONT - items.indexOf(item) * step
-  settleAt(target + TAU * Math.round((angle - target) / TAU))
+  settleAt(target + TAU * Math.round((angle - target) / TAU)) // the closest equivalent angle
 })
 
-addEventListener('resize', layout)
+addEventListener('resize', renderOrbit)
 cleanupCurrentView = () => {
   cancelAnimationFrame(frameRequest)
-  removeEventListener('resize', layout)
+  removeEventListener('resize', renderOrbit)
 }
-
-layout()
+renderOrbit()

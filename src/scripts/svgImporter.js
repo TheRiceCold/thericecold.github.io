@@ -1,6 +1,6 @@
 document.querySelectorAll('svg[data-svg]')
-  .forEach(async svg => {
-    const path = `/${svg.dataset.svg}.svg`
+  .forEach(async el => {
+    const path = `/${el.dataset.svg}.svg`
 
     try {
       const response = await fetch(path)
@@ -13,6 +13,6 @@ document.querySelectorAll('svg[data-svg]')
       const templ = document.createElement('template')
       templ.innerHTML = svgText.trim()
 
-      svg.replaceWith(templ.content.firstElementChild)
+      el.replaceWith(templ.content.firstElementChild)
     } catch (error) {console.error(error)}
   })

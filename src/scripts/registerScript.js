@@ -42,6 +42,7 @@ export const registerScript = async({
   page = '',
   extraScripts = [],
   extraTranslations = [],
+  rebindScripts = [],
   noTranslations = false,
 } = {}) => {
   const isBlog = page === '' || page === undefined
@@ -54,28 +55,26 @@ ${outlineScript}
 const languages = ${loadYaml('./src/i18n/languages.yml')}
 
 ${isBlog ?
-  `const translations = ${loadYaml("./src/i18n/translations/global.yml")}`
-  : `${langStoreScript}
+  `const translations = ${loadYaml("./src/i18n/translations/global.yml")}` : `${langStoreScript}
      ${registerTranslations('global')}
      ${noTranslations ? '' : registerTranslations(page)}
      ${noTranslations ? '' : extraTranslations.map(d => registerTranslations(d)).join('')}
 
-     langStore.init()`}
+     const getTranslation = key => translations[langStore.current][key]
 
-const getTranslation = key => translations[langStore.current][key]
+     $('#langBtn').onclick = langStore.next
+     langStore.onRebind(() => {
+       drawPageOutline()
+       renderMemoryReport()
+       ${rebindScripts.length ? rebindScripts.join('') : ''}
+     })
+     langStore.init()`}
 
 // Theme Button
 ${themeStore(isBlog)}
-$('#themeBtn').onclick = () => {themeStore.next(); drawPageOutline()}
+$('#themeBtn').onclick = themeStore.next
 themeStore.apply()
 
 ${memoryReportScript}
 
-${!isBlog ? `$('#langBtn').onclick = () => {
-  langStore.next();
-  drawPageOutline();
-  renderMemoryReport();
-}`  : ''}
-
-${extraScripts.join('')}`,{toplevel:true,compress:true,mangle:true})
-}
+${extraScripts.join('')}`, {toplevel:true,compress:true,mangle:true})}
